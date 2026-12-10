@@ -124,19 +124,26 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
     tl.set(scene, { autoAlpha: 1 }, at);
 
     if (to === 1) {
-      // Deuxième section : rien ne glisse. Les fenêtres s'ouvrent à l'iris
-      // l'une après l'autre, le titre se déplie, le texte apparaît.
+      // Deuxième section : les photos ne glissent pas, leurs fenêtres
+      // s'ouvrent l'une après l'autre et le titre se déplie. Les brins de
+      // lavande, au premier plan, montent depuis le bas à gauche, le flou
+      // (plus proche) de plus loin.
       scene.querySelectorAll('[data-window]').forEach((figure, i) => {
         tl.add(windowOpen(figure).timeScale(1 / (MOVE * 0.6)), at + MOVE * i * 0.1);
       });
       scene.querySelectorAll('[data-title]').forEach((title) => {
         tl.add(titleIn(title).timeScale(1 / (MOVE * 0.5)), at + MOVE * 0.3);
       });
-      tl.fromTo(scene.querySelectorAll('[data-highlight]'), { autoAlpha: 0 }, {
-        autoAlpha: 1,
-        duration: MOVE * 0.4,
+      tl.fromTo(scene.querySelectorAll('.Ile-lavande, .Ile-lavandeFloue'), {
+        xPercent: (i, el) => -20 * depth(el),
+        yPercent: (i, el) => 30 * depth(el),
+      }, {
+        duration: MOVE * 0.8,
+        ease: 'power3.out',
         immediateRender: false,
-      }, at + MOVE * 0.5);
+        xPercent: 0,
+        yPercent: 0,
+      }, at + MOVE * 0.15);
     } else {
       // Entrée par la droite, mêmes profondeurs ; les fenêtres s'ouvrent à
       // l'iris pendant l'arrivée, puis le titre.

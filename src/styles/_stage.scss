@@ -3,7 +3,7 @@
 // Couleurs de chaque chapitre : le JS les relit pour animer le fond et l'encre.
 .Scene {
   &--hero { --scene-bg: #acbcc8; --scene-ink: #{$dark}; }
-  &--ile { --scene-bg: #ffffff; --scene-ink: #{$dark}; }
+  &--ile { --scene-bg: #fbf9f7; --scene-ink: #{$dark}; }
   &--mimosa { --scene-bg: #8c9f80; --scene-ink: #ffffff; }
   &--printemps { --scene-bg: #3b2c21; --scene-ink: #f4ecdf; }
   &--ete { --scene-bg: #b3cde0; --scene-ink: #1c2530; }
@@ -88,16 +88,34 @@
 }
 
 .Ile {
-  &-aerien {
-    aspect-ratio: 733 / 393;
+  &-dune {
+    aspect-ratio: 772 / 388;
+  }
+
+  &-vague {
+    aspect-ratio: 576 / 625;
+    margin-left: auto;
+    width: 70%;
   }
 
   &-sel {
-    aspect-ratio: 453 / 236;
-    background: #ffffff;
+    aspect-ratio: 404 / 296;
     margin: -80px 0 0 8%;
-    padding: 8px;
-    width: 70%;
+    width: 55%;
+  }
+
+  &-line {
+    display: block;
+
+    &--3 {
+      text-align: right;
+    }
+  }
+
+  // Lavande de mer : décor du mode scène.
+  &-lavande,
+  &-lavandeFloue {
+    display: none;
   }
 }
 
@@ -319,27 +337,64 @@
 }
 
 .Ile {
+  // Coordonnées de la maquette (cadre 1672 × 941) ramenées au canevas 1440.
   @include staged {
-    &-aerien {
-      @include place(639, 151, 733, 393);
+    &-dune {
+      @include place(30, 231, 665, 334);
+    }
+
+    &-vague {
+      @include place(769, 27, 496, 538);
     }
 
     &-sel {
-      @include place(327, 456, 453, 236);
-      padding: u(9);
+      @include place(449, 494, 348, 255);
     }
 
     &-title {
-      @include place(72, 167);
       font-size: u(87);
-      white-space: nowrap;
+      letter-spacing: -0.03em;
+      line-height: u(88.7);
+      position: static;
     }
 
-    &-text {
-      @include place(1001, 585, 364);
-      font-size: u(18);
-      line-height: 1.2;
-      text-align: right;
+    &-line {
+      position: absolute;
+      white-space: nowrap;
+      z-index: 2;
+
+      &--1 {
+        left: u(197);
+        top: u(127);
+      }
+
+      &--2 {
+        left: u(63);
+        top: u(207);
+      }
+
+      &--3 {
+        font-size: u(139);
+        left: u(770);
+        line-height: u(88.7);
+        top: u(605);
+      }
+    }
+
+    // Brin flou (flou bokeh du shader Figma, précalculé) puis brin net, au
+    // premier plan devant les photos.
+    &-lavandeFloue {
+      @include place(-487, 605, 1000, 500);
+      display: block;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    &-lavande {
+      @include place(-213, 359, 908, 499);
+      display: block;
+      pointer-events: none;
+      z-index: 3;
     }
   }
 }
