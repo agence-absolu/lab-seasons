@@ -7,8 +7,8 @@ import { createTimeline } from './timeline.js';
 // Durées en unités de timeline (le scroll les étire, cf. SCROLL_PER_UNIT).
 const MOVE = 1.4; // passage d'un chapitre au suivant
 const HOLD = 0.8; // temps de lecture d'un chapitre
-const CLOSE = 0.8; // fermeture du bandeau d'ouverture
-const HERO_OVERLAP = 0.35; // part de la fermeture jouée avant l'entrée de la section 2
+const CLOSE = 0.8; // sortie de l'ouverture
+const HERO_OVERLAP = 0.35; // part de la sortie jouée avant l'entrée de la section 2
 const SCROLL_PER_UNIT = 0.85; // hauteur d'écran parcourue par unité
 
 const depth = (el) => Number(el.dataset.depth) || 1;
@@ -16,8 +16,6 @@ const vw = () => window.innerWidth;
 
 // Masque du visuel d'ouverture au repos : le bandeau de la maquette.
 export const HERO_BAND = 'inset(32% 3.75% 32.4% 3.75%)';
-// Fermé : les quatre bords se rejoignent au centre du bandeau.
-const HERO_BAND_CLOSED = 'inset(49.8% 50% 50.2% 50%)';
 
 /**
  * Mode scène : la section est épinglée et les chapitres défilent
@@ -53,18 +51,27 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
   // Instants où la frise bascule d'un chapitre au suivant (mi-transition).
   const switches = [];
 
-  // 1. Sortie de l'ouverture, tout en même temps : le bandeau se ferme à
-  //    l'iris (ses quatre bords se rejoignent en son centre), le titre s'en
-  //    va par le haut et par le bas, les branches s'effacent.
+  // 1. Sortie de l'ouverture : le bandeau, l'élément flou et la branche
+  //    partent vers la gauche, chacun à sa vitesse (data-depth,
+  //    le premier plan plus vite), le titre s'en va par le haut et par le bas.
   const hero = scenes[0];
   const closeAt = HOLD / 2;
   tl.addLabel('scene-0', 0)
-    .fromTo(
-      hero.querySelector('[data-hero-photo]'),
-      { clipPath: HERO_BAND },
-      { clipPath: HERO_BAND_CLOSED, duration: CLOSE, ease: 'power2.inOut', immediateRender: false },
-      closeAt,
-    )
+    // Le grand visuel part en premier, l'élément flou juste après ; la
+    // branche part avec le visuel mais plus lentement.
+    .fromTo([hero.querySelector('[data-hero-photo]'), hero.querySelector('.Hero-pinFlou')], { x: 0 }, {
+      duration: CLOSE,
+      ease: 'power2.in',
+      immediateRender: false,
+      stagger: CLOSE * 0.2,
+      x: (i, el) => -vw() * depth(el),
+    }, closeAt)
+    .fromTo(hero.querySelector('.Hero-pin'), { x: 0 }, {
+      duration: CLOSE * 1.6,
+      ease: 'power2.in',
+      immediateRender: false,
+      x: (i, el) => -vw() * depth(el),
+    }, closeAt)
     // Valeurs de départ explicites : l'intro anime encore ces éléments quand
     // ScrollTrigger calcule la timeline, il ne faut pas en hériter.
     .fromTo(hero.querySelector('[data-hero-line="1"]'), { yPercent: 0 }, {
@@ -73,15 +80,15 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
     .fromTo(hero.querySelector('[data-hero-line="2"]'), { yPercent: 0 }, {
       duration: CLOSE, ease: 'power2.in', immediateRender: false, yPercent: 260,
     }, closeAt)
-    .fromTo(hero.querySelectorAll('.Hero-pin, .Hero-pinFlou, .ScrollHint, .Hero-cta'), { autoAlpha: 1 }, {
-      autoAlpha: 0, duration: CLOSE * 0.7, immediateRender: false,
+    .fromTo(hero.querySelectorAll('.ScrollHint, .Hero-cta'), { autoAlpha: 1 }, {
+      autoAlpha: 0, duration: CLOSE * 0.5, immediateRender: false,
     }, closeAt);
 
   // 2. Passages d'un chapitre au suivant.
   for (let to = 1; to < scenes.length; to += 1) {
     const from = to - 1;
     const scene = scenes[to];
-    // La deuxième section entre avant la fin de la fermeture de l'ouverture.
+    // La deuxième section entre avant la fin de la sortie de l'ouverture.
     const at = from === 0 ? closeAt + CLOSE * HERO_OVERLAP : tl.duration();
 
     if (from === 0) {
