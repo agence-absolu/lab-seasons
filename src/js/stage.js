@@ -65,6 +65,7 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
   // Animations déclenchées (non scrubées) : jouées en dépassant leur instant,
   // rembobinées en repassant en deçà.
   const cues = [];
+  const videos = [...stage.querySelectorAll('video[data-autoplay]')];
 
   // 1. Sortie de l'ouverture : le bandeau, l'élément flou et la branche
   //    partent vers la gauche, chacun à sa vitesse (data-depth,
@@ -236,6 +237,13 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
       : scroll >= scrollAt(flowersOutAt) && scroll < leave;
     if (want !== flowersUp) moveFlowers(want);
 
+    // Vidéos d'ambiance : lues seulement quand leur section est affichée.
+    videos.forEach((video) => {
+      const shown = video.closest('[data-scene]').style.visibility !== 'hidden';
+      if (shown && video.paused) video.play().catch(() => {});
+      else if (!shown && !video.paused) video.pause();
+    });
+
     cues.forEach((cue) => {
       const on = scroll >= scrollAt(cue.time) && (cue.on || tl.time() >= cue.time);
       if (on === cue.on) return;
@@ -276,6 +284,7 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
   return () => {
     gsap.killTweensOf(flowers);
     cues.forEach((cue) => cue.tween.progress(0).kill());
+    videos.forEach((video) => video.pause());
     gsap.set(flowers, { clearProps: 'transform,visibility' });
     timeline.destroy();
     stage.removeEventListener('click', onGoto);

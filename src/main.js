@@ -43,18 +43,23 @@ document.addEventListener('click', (event) => {
   scrollToCalendar();
 });
 
-// Vidéos d'ambiance : pas de lecture automatique si l'on préfère moins de
-// mouvement (l'image d'attente reste affichée).
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  document.querySelectorAll('video[data-autoplay]').forEach((video) => {
-    video.removeAttribute('autoplay');
-    video.pause();
-  });
-}
-
 // Les découpages de texte attendent les polices, sinon les lignes sont fausses.
 const fontsReady = document.fonts.ready;
 fontsReady.then(() => root.classList.remove('is-loading'));
+
+// Vidéos d'ambiance (sections empilées) : lecture seulement à l'écran. En
+// mode scène, c'est la scène qui s'en charge ; sans mouvement, elles restent
+// sur leur image d'attente.
+function playInView(root) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(({ isIntersecting, target }) => {
+      if (isIntersecting) target.play().catch(() => {});
+      else target.pause();
+    });
+  });
+  root.querySelectorAll('video[data-autoplay]').forEach((video) => observer.observe(video));
+  return () => observer.disconnect();
+}
 
 gsap.matchMedia().add({ motion: MOTION, staged: STAGED }, (context) => {
   const { motion, staged } = context.conditions;
@@ -85,7 +90,7 @@ gsap.matchMedia().add({ motion: MOTION, staged: STAGED }, (context) => {
 
     cleanup = staged
       ? createStage(stage, { lenis, onCalendarMonth: showCalendarMonth })
-      : (revealOnScroll(stage), null);
+      : (revealOnScroll(stage), playInView(stage));
     revealCalendar(calendar);
   }));
 
