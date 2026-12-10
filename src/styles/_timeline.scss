@@ -6,7 +6,6 @@
   display: none;
 
   @include staged {
-    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #ffffff 72%);
     bottom: 0;
     color: $darkgrey;
     display: flex;
