@@ -15,7 +15,9 @@ const depth = (el) => Number(el.dataset.depth) || 1;
 const vw = () => window.innerWidth;
 
 // Masque du visuel d'ouverture au repos : le bandeau de la maquette.
-export const HERO_BAND = 'inset(32% 3.75% 32.4% 3.75%)';
+// Bandeau de la maquette : 308 → 618 u sur les 870 du canevas (positions
+// du cadre 1672 × 941 ramenées à 1440, + 30 pour le centrage vertical).
+export const HERO_BAND = 'inset(35.4% 3.75% 29% 3.75%)';
 
 /**
  * Mode scène : la section est épinglée et les chapitres défilent

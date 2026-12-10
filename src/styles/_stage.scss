@@ -292,13 +292,13 @@
       // « Une île à vivre » passe devant la branche de pin.
       &--1 {
         left: u(309);
-        top: u(168);
+        top: u(198);
         z-index: 4;
       }
 
       &--2 {
         left: u(313);
-        top: u(546);
+        top: u(576);
       }
     }
 
@@ -307,7 +307,7 @@
     // gauche remonte et dégage la corniche, la dernière touffe d'aiguilles
     // retombe dans le ciel du bandeau.
     &-pin {
-      @include place(-686, -49, 1707, 683);
+      @include place(-686, -19, 1707, 683);
       right: auto;
       rotate: 14deg;
       transform-origin: 96.7% 17.6%;
@@ -315,7 +315,7 @@
 
     // Même branche, floue, au premier plan en bas à gauche.
     &-pinFlou {
-      @include place(-120, 600, 1000, 400);
+      @include place(-120, 630, 1000, 400);
       display: block;
       filter: blur(u(12));
       pointer-events: none;
@@ -324,14 +324,14 @@
     }
 
     &-cta {
-      @include place(1181, 720);
+      @include place(1181, 750);
     }
   }
 }
 
 .ScrollHint {
   @include staged {
-    @include place(79, 703, 23, 46);
+    @include place(79, 733, 23, 46);
     display: block;
   }
 }

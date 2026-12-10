@@ -3,8 +3,9 @@ import { highlight, titleIn, windowOpen } from './effects.js';
 import { HERO_BAND } from './stage.js';
 
 const FULL = 'inset(0% 0% 0% 0%)';
-// Descente finale de la photo (en % de sa hauteur) : 190 u sur 870.
-const HERO_SHIFT = 22;
+// Descente finale de la photo (en % de sa hauteur) : 220 u sur 870, pour
+// garder la corniche et le voilier dans le bandeau.
+const HERO_SHIFT = 25.3;
 
 /**
  * Arrivée sur la page, lancée dès que la photo d'ouverture est décodée (sans
