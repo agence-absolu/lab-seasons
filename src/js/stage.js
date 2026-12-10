@@ -51,6 +51,7 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
   // Brins de lavande de la deuxième section (apparition unique).
   const flowers = stage.querySelectorAll('.Ile-lavandeFloue, .Ile-lavande');
   let flowersShown = false;
+  let flowersAt = Infinity;
   // Instants où la frise bascule d'un chapitre au suivant (mi-transition).
   const switches = [];
 
@@ -137,13 +138,9 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
         tl.add(titleIn(title).timeScale(1 / (MOVE * 0.5)), at + MOVE * 0.3);
       });
       // Hors du scrub : les brins montent une seule fois, au premier passage,
-      // et restent en place si l'on remonte.
+      // et restent en place si l'on remonte (cf. showFlowers).
       gsap.set(flowers, { yPercent: 100 });
-      tl.call(() => {
-        if (flowersShown) return;
-        flowersShown = true;
-        gsap.to(flowers, { duration: 1.4, ease: 'power3.out', stagger: 0.15, yPercent: 0 });
-      }, null, at + MOVE * 0.15);
+      flowersAt = at + MOVE * 0.15;
     } else {
       // Entrée par la droite, mêmes profondeurs ; les fenêtres s'ouvrent à
       // l'iris pendant l'arrivée, puis le titre.
@@ -182,6 +179,19 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
     scrub: 1,
     start: 'top top',
     trigger: stage,
+  });
+
+  // Montée des brins de lavande, une seule fois. Elle attend que la timeline
+  // ait atteint son instant ET que le scroll réel l'ait dépassé : les rendus
+  // de mesure de ScrollTrigger (chargement, redimensionnement) peuvent faire
+  // passer la timeline par cet instant section invisible, et les brins
+  // seraient alors déjà en place, d'un coup, à l'arrivée.
+  tl.eventCallback('onUpdate', () => {
+    if (flowersShown || tl.time() < flowersAt) return;
+    const threshold = trigger.start + (flowersAt / tl.duration()) * (trigger.end - trigger.start);
+    if (trigger.scroll() < threshold) return;
+    flowersShown = true;
+    gsap.fromTo(flowers, { yPercent: 100 }, { duration: 1.4, ease: 'power3.out', stagger: 0.15, yPercent: 0 });
   });
 
   // Frise des mois : chapitre courant, navigation au clic.
