@@ -48,6 +48,9 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
   gsap.set(scenes.slice(1), { autoAlpha: 0 });
 
   const tl = gsap.timeline({ defaults: { ease: 'none' } });
+  // Brins de lavande de la deuxième section (apparition unique).
+  const flowers = stage.querySelectorAll('.Ile-lavandeFloue, .Ile-lavande');
+  let flowersShown = false;
   // Instants où la frise bascule d'un chapitre au suivant (mi-transition).
   const switches = [];
 
@@ -126,24 +129,21 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
     if (to === 1) {
       // Deuxième section : les photos ne glissent pas, leurs fenêtres
       // s'ouvrent l'une après l'autre et le titre se déplie. Les brins de
-      // lavande, au premier plan, montent depuis le bas à gauche, le flou
-      // (plus proche) de plus loin.
+      // lavande, au premier plan, montent de bas en haut.
       scene.querySelectorAll('[data-window]').forEach((figure, i) => {
         tl.add(windowOpen(figure).timeScale(1 / (MOVE * 0.6)), at + MOVE * i * 0.1);
       });
       scene.querySelectorAll('[data-title]').forEach((title) => {
         tl.add(titleIn(title).timeScale(1 / (MOVE * 0.5)), at + MOVE * 0.3);
       });
-      tl.fromTo(scene.querySelectorAll('.Ile-lavande, .Ile-lavandeFloue'), {
-        xPercent: (i, el) => -20 * depth(el),
-        yPercent: (i, el) => 30 * depth(el),
-      }, {
-        duration: MOVE * 0.8,
-        ease: 'power3.out',
-        immediateRender: false,
-        xPercent: 0,
-        yPercent: 0,
-      }, at + MOVE * 0.15);
+      // Hors du scrub : les brins montent une seule fois, au premier passage,
+      // et restent en place si l'on remonte.
+      gsap.set(flowers, { yPercent: 100 });
+      tl.call(() => {
+        if (flowersShown) return;
+        flowersShown = true;
+        gsap.to(flowers, { duration: 1.4, ease: 'power3.out', stagger: 0.15, yPercent: 0 });
+      }, null, at + MOVE * 0.15);
     } else {
       // Entrée par la droite, mêmes profondeurs ; les fenêtres s'ouvrent à
       // l'iris pendant l'arrivée, puis le titre.
@@ -213,6 +213,8 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
   stage.addEventListener('click', onGoto);
 
   return () => {
+    gsap.killTweensOf(flowers);
+    gsap.set(flowers, { clearProps: 'transform' });
     timeline.destroy();
     stage.removeEventListener('click', onGoto);
   };
