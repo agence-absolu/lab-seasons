@@ -59,6 +59,7 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
   let flowersUp = false;
   let flowersAt = Infinity;
   let flowersOutAt = Infinity;
+  let flowersLeaveAt = Infinity;
   // Instants où la frise bascule d'un chapitre au suivant (mi-transition).
   const switches = [];
 
@@ -114,11 +115,16 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
 
     // Sortie à gauche, chaque calque à sa vitesse (l'ouverture sort par
     // elle-même, cf. étape 1).
-    if (from > 0) tl.to(layers(scenes[from]), {
-      duration: MOVE,
-      ease: 'power2.inOut',
-      x: (i, el) => -vw() * depth(el),
-    }, at);
+    // Sortie à gauche. La lavande de mer de la deuxième section n'y participe
+    // pas : elle repart vers le bas, comme elle est venue (cf. plus bas).
+    if (from > 0) {
+      tl.to([...layers(scenes[from])].filter((el) => !el.matches('.Ile-lavande, .Ile-lavandeFloue')), {
+        duration: MOVE,
+        ease: 'power2.inOut',
+        x: (i, el) => -vw() * depth(el),
+      }, at);
+    }
+    if (from === 1) flowersLeaveAt = at;
 
     // Fond et encre (logo, menu) du chapitre suivant.
     tl.fromTo(backdrop, { backgroundColor: colors[from].bg }, {
@@ -194,23 +200,30 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
     trigger: stage,
   });
 
-  // Brins de lavande, hors du scrub : ils montent quand on descend au-delà
-  // de leur instant d'entrée, et redescendent hors de l'écran dès que l'on
-  // remonte en deçà de l'instant où la section est en place (sans attendre
-  // le retard du scrub). Le sens du scroll évite les allers-retours entre ces
-  // deux seuils. Le scroll réel compte aussi : les rendus de mesure de
+  // Brins de lavande, hors du scrub : présents tant que l'on est dans la
+  // deuxième section, ils montent du bas de l'écran et y repartent.
+  // - en descendant : ils montent quand la dune a presque fini de s'ouvrir
+  //   (flowersAt) et redescendent dès le passage au mimosa (flowersLeaveAt) ;
+  // - en remontant : ils remontent en revenant du mimosa et redescendent dès
+  //   que l'on quitte la section en place (flowersOutAt), sans attendre le
+  //   retard du scrub.
+  // Le scroll réel compte en plus de la timeline : les rendus de mesure de
   // ScrollTrigger (chargement, redimensionnement) font parfois passer la
   // timeline par ces instants sans que l'on y soit.
   const scrollAt = (time) => trigger.start + (time / tl.duration()) * (trigger.end - trigger.start);
+  const moveFlowers = (up) => {
+    flowersUp = up;
+    gsap.to(flowers, up
+      ? { duration: 1.4, ease: 'power3.out', overwrite: true, stagger: 0.15, yPercent: 0 }
+      : { duration: 0.8, ease: 'power2.in', overwrite: true, yPercent: 100 });
+  };
   tl.eventCallback('onUpdate', () => {
     const scroll = trigger.scroll();
-    if (!flowersUp && trigger.direction > 0 && tl.time() >= flowersAt && scroll >= scrollAt(flowersAt)) {
-      flowersUp = true;
-      gsap.to(flowers, { duration: 1.4, ease: 'power3.out', overwrite: true, stagger: 0.15, yPercent: 0 });
-    } else if (flowersUp && trigger.direction < 0 && scroll < scrollAt(flowersOutAt)) {
-      flowersUp = false;
-      gsap.to(flowers, { duration: 0.8, ease: 'power2.in', overwrite: true, yPercent: 100 });
-    }
+    const leave = scrollAt(flowersLeaveAt);
+    const want = trigger.direction > 0
+      ? tl.time() >= flowersAt && scroll >= scrollAt(flowersAt) && scroll < leave
+      : scroll >= scrollAt(flowersOutAt) && scroll < leave;
+    if (want !== flowersUp) moveFlowers(want);
   });
 
   // Frise des mois : chapitre courant, navigation au clic.
