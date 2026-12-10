@@ -431,7 +431,7 @@
   @include staged {
     // Vidéo calée en bas à gauche de la fenêtre, angle haut droit arrondi.
     &-video {
-      @include place(0, 239, 815, 601);
+      @include place(0, 329, 693, 511);
       aspect-ratio: auto;
       bottom: calc((#{u(870)} - 100svh) / 2);
       top: auto;
@@ -457,29 +457,33 @@
       text-shadow: 0 0 u(52) #535e4c;
     }
 
+    // Titre réduit (≈ 85 % de la maquette) et ancré au haut de la fenêtre,
+    // non du canevas, pour garder sa distance au logo quand le canevas
+    // déborde (écran plus large que la maquette).
     &-line {
-      line-height: u(132);
+      --viewport-top: calc((#{u(870)} - 100svh) / 2);
+      line-height: u(112);
       padding-left: 0;
       position: absolute;
       white-space: nowrap;
       z-index: 3;
 
       &--1 {
-        font-size: u(129.6);
+        font-size: u(110.2);
         left: u(72);
-        top: u(150);
+        top: calc(var(--viewport-top) + #{u(130)});
       }
 
       &--2 {
-        font-size: u(112.4);
-        left: u(252);
-        top: u(263);
+        font-size: u(95.5);
+        left: u(225);
+        top: calc(var(--viewport-top) + #{u(226)});
       }
 
       &--3 {
-        font-size: u(155);
-        left: u(468);
-        top: u(512);
+        font-size: u(131.8);
+        left: u(408);
+        top: calc(var(--viewport-top) + #{u(438)});
       }
     }
 
