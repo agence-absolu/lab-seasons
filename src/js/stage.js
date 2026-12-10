@@ -138,8 +138,11 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
       // Deuxième section : les photos ne glissent pas, leurs fenêtres
       // s'ouvrent l'une après l'autre (vague, dune, sel : ordre du HTML) et le titre se déplie. Les brins de
       // lavande, au premier plan, montent de bas en haut.
+      // La vague (première) a une course plus courte : au scroll vers le haut,
+      // elle se referme un peu plus vite que les autres.
       scene.querySelectorAll('[data-window]').forEach((figure, i) => {
-        tl.add(windowOpen(figure).timeScale(1 / (MOVE * 0.6)), at + MOVE * i * 0.2);
+        const length = i === 0 ? MOVE * 0.45 : MOVE * 0.6;
+        tl.add(windowOpen(figure).timeScale(1 / length), at + MOVE * i * 0.2);
       });
       scene.querySelectorAll('[data-title]').forEach((title) => {
         tl.add(titleIn(title).timeScale(1 / (MOVE * 0.5)), at + MOVE * 0.3);
