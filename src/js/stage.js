@@ -48,12 +48,17 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
   const nav = stage.querySelector('[data-timeline]');
   gsap.set(nav, { autoAlpha: 0, yPercent: 100 });
   gsap.set(scenes.slice(1), { autoAlpha: 0 });
+  // La deuxième section n'est masquée que par visibility (opacité laissée à
+  // 1) : ses brins de lavande, forcés visibles, restent affichés pendant leur
+  // sortie vers le bas même une fois la section masquée (cf. plus bas).
+  gsap.set(scenes[1], { opacity: 1 });
 
   const tl = gsap.timeline({ defaults: { ease: 'none' } });
   // Brins de lavande de la deuxième section (apparition unique).
   const flowers = stage.querySelectorAll('.Ile-lavandeFloue, .Ile-lavande');
-  let flowersShown = false;
+  let flowersUp = false;
   let flowersAt = Infinity;
+  let flowersOutAt = Infinity;
   // Instants où la frise bascule d'un chapitre au suivant (mi-transition).
   const switches = [];
 
@@ -139,10 +144,11 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
       scene.querySelectorAll('[data-title]').forEach((title) => {
         tl.add(titleIn(title).timeScale(1 / (MOVE * 0.5)), at + MOVE * 0.3);
       });
-      // Hors du scrub : les brins montent une seule fois, au premier passage,
-      // et restent en place si l'on remonte (cf. showFlowers).
-      gsap.set(flowers, { yPercent: 100 });
+      // Rangés sous l'écran et toujours visibles : hors champ, inutile de
+      // les masquer, et la section peut disparaître sans les couper net.
+      gsap.set(flowers, { visibility: 'visible', yPercent: 100 });
       flowersAt = at + MOVE * 0.15;
+      flowersOutAt = at + MOVE; // section en place
     } else {
       // Entrée par la droite, mêmes profondeurs ; les fenêtres s'ouvrent à
       // l'iris pendant l'arrivée, puis le titre.
@@ -183,17 +189,23 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
     trigger: stage,
   });
 
-  // Montée des brins de lavande, une seule fois. Elle attend que la timeline
-  // ait atteint son instant ET que le scroll réel l'ait dépassé : les rendus
-  // de mesure de ScrollTrigger (chargement, redimensionnement) peuvent faire
-  // passer la timeline par cet instant section invisible, et les brins
-  // seraient alors déjà en place, d'un coup, à l'arrivée.
+  // Brins de lavande, hors du scrub : ils montent quand on descend au-delà
+  // de leur instant d'entrée, et redescendent hors de l'écran dès que l'on
+  // remonte en deçà de l'instant où la section est en place (sans attendre
+  // le retard du scrub). Le sens du scroll évite les allers-retours entre ces
+  // deux seuils. Le scroll réel compte aussi : les rendus de mesure de
+  // ScrollTrigger (chargement, redimensionnement) font parfois passer la
+  // timeline par ces instants sans que l'on y soit.
+  const scrollAt = (time) => trigger.start + (time / tl.duration()) * (trigger.end - trigger.start);
   tl.eventCallback('onUpdate', () => {
-    if (flowersShown || tl.time() < flowersAt) return;
-    const threshold = trigger.start + (flowersAt / tl.duration()) * (trigger.end - trigger.start);
-    if (trigger.scroll() < threshold) return;
-    flowersShown = true;
-    gsap.fromTo(flowers, { yPercent: 100 }, { duration: 1.4, ease: 'power3.out', stagger: 0.15, yPercent: 0 });
+    const scroll = trigger.scroll();
+    if (!flowersUp && trigger.direction > 0 && tl.time() >= flowersAt && scroll >= scrollAt(flowersAt)) {
+      flowersUp = true;
+      gsap.to(flowers, { duration: 1.4, ease: 'power3.out', overwrite: true, stagger: 0.15, yPercent: 0 });
+    } else if (flowersUp && trigger.direction < 0 && scroll < scrollAt(flowersOutAt)) {
+      flowersUp = false;
+      gsap.to(flowers, { duration: 0.8, ease: 'power2.in', overwrite: true, yPercent: 100 });
+    }
   });
 
   // Frise des mois : chapitre courant, navigation au clic.
@@ -226,7 +238,7 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
 
   return () => {
     gsap.killTweensOf(flowers);
-    gsap.set(flowers, { clearProps: 'transform' });
+    gsap.set(flowers, { clearProps: 'transform,visibility' });
     timeline.destroy();
     stage.removeEventListener('click', onGoto);
   };
