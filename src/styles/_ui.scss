@@ -234,8 +234,67 @@
     transform: rotate(-45deg);
   }
 
+  // Variante de la maquette : texte puis cercle à chevron ; au survol, le
+  // chevron sort par la droite, revient par la gauche et s'épaissit.
+  &--chevron {
+    font-size: 15px;
+    gap: 12px;
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+
+    .LinkCircle-icon {
+      height: 40px;
+      overflow: hidden;
+      width: 40px;
+
+      &::before {
+        display: none;
+      }
+
+      &::after {
+        height: 8px;
+        right: calc(50% - 2px);
+        top: calc(50% - 4px);
+        width: 8px;
+      }
+    }
+
+    &:hover .LinkCircle-icon,
+    &:focus-visible .LinkCircle-icon {
+      transform: none;
+
+      &::after {
+        animation: chevron-loop 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        border-width: 2px;
+      }
+    }
+
+    @include staged {
+      font-size: u(15.5);
+
+      .LinkCircle-icon {
+        height: u(34);
+        width: u(34);
+      }
+    }
+  }
+
   @include staged {
     font-size: u(12);
+  }
+}
+
+@keyframes chevron-loop {
+  45% {
+    transform: translateX(160%) rotate(45deg);
+  }
+
+  46% {
+    transform: translateX(-160%) rotate(45deg);
+  }
+
+  100% {
+    transform: translateX(0) rotate(45deg);
   }
 }
 
@@ -275,6 +334,11 @@
 
   &--arch {
     border-radius: 999px 999px 0 0;
+  }
+
+  // Seul l'angle haut droit est arrondi (rayon plafonné au plus petit côté).
+  &--corner {
+    border-top-right-radius: 9999px;
   }
 }
 

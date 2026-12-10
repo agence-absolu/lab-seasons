@@ -89,10 +89,18 @@ function charsIn(el, variant, aria = 'auto') {
  * La photo reste immobile : seul le masque s'anime.
  */
 function windowMask(figure, p) {
-  if (!figure.classList.contains('Window--arch')) return `inset(${p}%)`;
-  // Rayon = moitié de la largeur ouverte : demi-cercle au sommet.
-  const r = (figure.offsetWidth * (1 - (2 * p) / 100)) / 2;
-  return `inset(${p}% round ${r}px ${r}px 0 0)`;
+  const k = 1 - (2 * p) / 100; // part ouverte
+  if (figure.classList.contains('Window--arch')) {
+    // Rayon = moitié de la largeur ouverte : demi-cercle au sommet.
+    const r = (figure.offsetWidth * k) / 2;
+    return `inset(${p}% round ${r}px ${r}px 0 0)`;
+  }
+  if (figure.classList.contains('Window--corner')) {
+    // Angle haut droit seul, rayon = plus petit côté ouvert.
+    const r = Math.min(figure.offsetWidth, figure.offsetHeight) * k;
+    return `inset(${p}% round 0 ${r}px 0 0)`;
+  }
+  return `inset(${p}%)`;
 }
 
 export function windowOpen(figure, mode = figure.dataset.window) {

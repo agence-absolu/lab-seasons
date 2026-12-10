@@ -62,7 +62,7 @@
         <!-- 02 · La même île, jamais la même histoire -->
         <section class="Scene Scene--ile" data-scene data-moment="intro" aria-labelledby="titre-ile">
           <div class="Scene-canvas">
-            <figure class="Window Window--arch Ile-vague" data-depth="1" data-window="inset">
+            <figure class="Window Window--arch Ile-vague" data-depth="1.7" data-window="inset">
               <img src="/src/assets/img/vague.jpg" width="820" height="890" alt="Vague qui se brise en gerbe d’écume" />
             </figure>
             <figure class="Window Ile-dune" data-depth="0.8" data-window="inset">
@@ -71,10 +71,10 @@
             <figure class="Window Ile-sel" data-depth="1.25" data-window="inset">
               <img src="/src/assets/img/sel-cristaux.jpg" width="1000" height="733" alt="Cristaux de sel de Noirmoutier" />
             </figure>
-            <h2 class="Title Ile-title" id="titre-ile" data-depth="1" data-title="fold">
-              <span class="Ile-line Ile-line--1">La même île,</span>
-              <span class="Ile-line Ile-line--2">jamais la même</span>
-              <span class="Ile-line Ile-line--3">histoire</span>
+            <h2 class="Title Ile-title" id="titre-ile" data-title="fold">
+              <span class="Ile-line Ile-line--1" data-depth="1">La même île,</span>
+              <span class="Ile-line Ile-line--2" data-depth="1">jamais la même</span>
+              <span class="Ile-line Ile-line--3" data-depth="0.9">histoire</span>
             </h2>
             <img class="Ile-lavandeFloue" data-depth="2" src="/src/assets/img/lavande-floue.webp" width="1161" height="580" alt="" />
             <img class="Ile-lavande" data-depth="1.5" src="/src/assets/img/lavande.webp" width="1054" height="579" alt="" />
@@ -84,22 +84,24 @@
         <!-- 03 · Quand l'hiver se met à fleurir -->
         <section class="Scene Scene--mimosa" id="saison-mimosa" data-scene data-moment="mimosa" aria-labelledby="titre-mimosa">
           <div class="Scene-canvas">
-            <figure class="Window Mimosa-photo" data-depth="0.8" data-window="inset">
-              <img src="/src/assets/img/mimosa-rue.jpg" width="1600" height="900" alt="Mimosa en fleur devant un mur blanchi à la chaux" />
+            <figure class="Window Window--corner Mimosa-video" data-depth="0.8" data-window="inset">
+              <video src="/src/assets/video/mimosa.mp4" poster="/src/assets/img/mimosa-video.jpg" width="1280" height="720" autoplay muted loop playsinline preload="metadata" aria-hidden="true" data-autoplay></video>
             </figure>
-            <img class="Mimosa-brancheFloue" data-depth="1.8" src="/src/assets/img/mimosa-branche.webp" width="1400" height="700" alt="" />
-            <img class="Mimosa-branche" data-depth="1.35" src="/src/assets/img/mimosa-branche.webp" width="1400" height="700" alt="" />
-            <p class="Kicker Mimosa-kicker" data-depth="1">Janvier — Février</p>
-            <h2 class="Mimosa-title" id="titre-mimosa" data-depth="1" data-title="bloom">
-              <span class="Mimosa-line Mimosa-line--1">Quand l’hiver</span>
-              <span class="Mimosa-line Mimosa-line--2">se met à</span>
-              <span class="Mimosa-line Mimosa-line--3">fleurir</span>
+            <img class="Mimosa-branche" data-depth="1.35" src="/src/assets/img/mimosa-branche.webp" width="1672" height="941" alt="" />
+            <img class="Mimosa-brancheFloue" data-depth="1.8" src="/src/assets/img/mimosa-branche-floue.webp" width="1400" height="700" alt="" />
+            <h2 class="Mimosa-title" id="titre-mimosa" data-title="bloom">
+              <span class="Mimosa-line Mimosa-line--1" data-depth="1">Quand l’hiver</span>
+              <span class="Mimosa-line Mimosa-line--2" data-depth="1">se met à</span>
+              <span class="Mimosa-line Mimosa-line--3" data-depth="0.85">fleurir</span>
             </h2>
-            <p class="Lead Mimosa-text" data-depth="1.1" data-highlight>Alors que l’hiver s’installe ailleurs, les mimosas colorent les chemins de Noirmoutier. Une parenthèse lumineuse au cœur de la saison froide.</p>
-            <a class="LinkCircle Mimosa-cta" data-depth="1.2" href="#calendrier">
+            <p class="Mimosa-text" data-depth="1.1" data-highlight>Il y a l’île des grandes vacances, et toutes les autres. Celle qui se couvre de mimosas en janvier, celle que la mer dévoile aux grandes marées, celle qui se goûte au printemps et se savoure au calme de l’automne. À chaque saison, ses trouvailles.</p>
+            <a class="LinkCircle LinkCircle--chevron Mimosa-cta" data-depth="1.1" href="#calendrier">
+              Découvrir<br />l’île en hiver
               <span class="LinkCircle-icon" aria-hidden="true"></span>
-              Découvrir l’île en hiver
             </a>
+            <figure class="Window Window--arch Mimosa-arche" data-depth="1.25" data-window="inset">
+              <img src="/src/assets/img/mimosa-arche.jpg" width="600" height="800" alt="Pompons de mimosa en fleur" />
+            </figure>
           </div>
         </section>
 

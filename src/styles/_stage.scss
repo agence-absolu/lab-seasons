@@ -4,7 +4,7 @@
 .Scene {
   &--hero { --scene-bg: #acbcc8; --scene-ink: #{$dark}; }
   &--ile { --scene-bg: #fbf9f7; --scene-ink: #{$dark}; }
-  &--mimosa { --scene-bg: #8c9f80; --scene-ink: #ffffff; }
+  &--mimosa { --scene-bg: #8c9f80; --scene-ink: #{$dark}; }
   &--printemps { --scene-bg: #3b2c21; --scene-ink: #f4ecdf; }
   &--ete { --scene-bg: #b3cde0; --scene-ink: #1c2530; }
 }
@@ -120,16 +120,22 @@
 }
 
 .Mimosa {
-  &-photo {
-    aspect-ratio: 991 / 518;
+  &-video {
+    aspect-ratio: 946 / 698;
     order: 1;
+
+    video {
+      display: block;
+      height: 100%;
+      object-fit: cover;
+      width: 100%;
+    }
   }
 
   &-branche {
     pointer-events: none;
     position: absolute;
     right: -45%;
-    rotate: -8.3deg;
     top: -150px;
     width: 150%;
     z-index: 3;
@@ -140,34 +146,46 @@
   }
 
   &-title {
+    color: #ffffff;
+    font-family: $serif;
     font-weight: 900;
+    letter-spacing: -0.03em;
     line-height: 1;
     position: relative;
+    text-shadow: 0 0 60px #535e4c;
     z-index: 4;
   }
 
   &-line {
     display: block;
-    font-family: $serif;
     font-size: clamp(44px, 11vw, 88px);
-    letter-spacing: -0.03em;
 
     &--2 {
-      font-family: $sans;
-      font-size: clamp(28px, 7vw, 56px);
-      font-weight: 400;
-      padding-left: 0.9em;
-      text-transform: uppercase;
+      padding-left: 1.4em;
     }
 
     &--3 {
-      padding-left: 1.2em;
+      padding-left: 2.4em;
     }
   }
 
-  &-text,
-  &-cta {
+  &-text {
+    color: #ffffff;
+    font-size: 16px;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
     order: 2;
+  }
+
+  &-cta {
+    color: #ffffff;
+    order: 2;
+  }
+
+  &-arche {
+    aspect-ratio: 225 / 300;
+    order: 2;
+    width: 40%;
   }
 }
 
@@ -347,13 +365,17 @@
 
     // Le haut de l'arche est calé à 3rem du haut de la fenêtre (et non du
     // canevas, qui déborde quand l'écran est plus haut que la maquette).
+    // En sortant vers la gauche, la vague (plus rapide) passe par-dessus la
+    // dune ; le sel reste devant les deux.
     &-vague {
       @include place(769, 27, 496, 538);
       top: calc(3rem - (100svh - #{u(870)}) / 2);
+      z-index: 1;
     }
 
     &-sel {
       @include place(449, 524, 348, 255);
+      z-index: 2;
     }
 
     &-title {
@@ -405,64 +427,80 @@
 }
 
 .Mimosa {
+  // Maquette 1672 × 941 ramenée au canevas 1440 (× 0,861, + 30 en hauteur).
   @include staged {
-    &-photo {
-      @include place(0, 175, 991, 518);
-    }
-
-    &-brancheFloue {
-      @include place(-272, 523, 1774, 887);
-      display: block;
-      filter: blur(u(15.3));
-      pointer-events: none;
-      rotate: 15deg;
+    // Vidéo calée en bas à gauche de la fenêtre, angle haut droit arrondi.
+    &-video {
+      @include place(0, 239, 815, 601);
+      aspect-ratio: auto;
+      bottom: calc((#{u(870)} - 100svh) / 2);
+      top: auto;
     }
 
     &-branche {
-      @include place(-416, -82, 1774, 887);
+      @include place(-227, -84, 1583, 891);
       right: auto;
+      z-index: 1;
     }
 
-    &-kicker {
-      @include place(896, 262);
+    // Flou bokeh du shader Figma, précalculé.
+    &-brancheFloue {
+      @include place(-148, 547, 1528, 764);
+      display: block;
+      pointer-events: none;
+      rotate: 15deg;
+      z-index: 2;
     }
 
     &-title {
       position: static;
+      text-shadow: 0 0 u(52) #535e4c;
     }
 
     &-line {
-      line-height: u(76.3);
+      line-height: u(132);
+      padding-left: 0;
       position: absolute;
       white-space: nowrap;
+      z-index: 3;
 
       &--1 {
-        font-size: u(74.8);
-        left: u(896);
-        top: u(309);
+        font-size: u(129.6);
+        left: u(72);
+        top: u(150);
       }
 
       &--2 {
-        font-size: u(47.4);
-        left: u(1025.6);
-        padding-left: 0;
-        top: u(374);
+        font-size: u(112.4);
+        left: u(252);
+        top: u(263);
       }
 
       &--3 {
-        font-size: u(74.8);
-        left: u(1072);
-        padding-left: 0;
-        top: u(424);
+        font-size: u(155);
+        left: u(468);
+        top: u(512);
       }
     }
 
     &-text {
-      @include place(896, 530, 380);
+      @include place(1042, 492, 314);
+      font-size: u(15.5);
+      text-align: right;
+      z-index: 3;
     }
 
     &-cta {
-      @include place(896, 640);
+      @include place(1179, 629);
+      font-size: u(15.5);
+      gap: u(12);
+      z-index: 3;
+    }
+
+    &-arche {
+      @include place(1162, 203, 194, 258);
+      aspect-ratio: auto;
+      z-index: 3;
     }
   }
 }

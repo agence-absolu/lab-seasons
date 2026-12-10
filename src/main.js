@@ -43,6 +43,15 @@ document.addEventListener('click', (event) => {
   scrollToCalendar();
 });
 
+// Vidéos d'ambiance : pas de lecture automatique si l'on préfère moins de
+// mouvement (l'image d'attente reste affichée).
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('video[data-autoplay]').forEach((video) => {
+    video.removeAttribute('autoplay');
+    video.pause();
+  });
+}
+
 // Les découpages de texte attendent les polices, sinon les lignes sont fausses.
 const fontsReady = document.fonts.ready;
 fontsReady.then(() => root.classList.remove('is-loading'));
