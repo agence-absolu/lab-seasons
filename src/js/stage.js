@@ -60,7 +60,7 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
   const closeAt = HOLD / 2;
   tl.addLabel('scene-0', 0)
     .fromTo(
-      hero.querySelector('[data-hero-photo] img'),
+      hero.querySelector('[data-hero-photo]'),
       { clipPath: HERO_BAND },
       { clipPath: HERO_BAND_CLOSED, duration: CLOSE, ease: 'power2.inOut', immediateRender: false },
       closeAt,
@@ -120,7 +120,7 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
       // Deuxième section : rien ne glisse. Les fenêtres s'ouvrent à l'iris
       // l'une après l'autre, le titre se déplie, le texte apparaît.
       scene.querySelectorAll('[data-window]').forEach((figure, i) => {
-        tl.add(windowOpen(figure).timeScale(1 / (MOVE * 0.6)), at + MOVE * i * 0.25);
+        tl.add(windowOpen(figure).timeScale(1 / (MOVE * 0.6)), at + MOVE * i * 0.1);
       });
       scene.querySelectorAll('[data-title]').forEach((title) => {
         tl.add(titleIn(title).timeScale(1 / (MOVE * 0.5)), at + MOVE * 0.3);

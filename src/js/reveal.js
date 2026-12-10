@@ -3,30 +3,55 @@ import { highlight, titleIn, windowOpen } from './effects.js';
 import { HERO_BAND } from './stage.js';
 
 const FULL = 'inset(0% 0% 0% 0%)';
+// Descente finale de la photo (en % de sa hauteur) : 190 u sur 870.
+const HERO_SHIFT = 22;
 
 /**
  * Arrivée sur la page, lancée dès que la photo d'ouverture est décodée (sans
  * attendre les polices ni le scroll). Le visuel ne bouge pas, seul son masque
- * s'anime ; les branches apparaissent en fondu en cours de route.
+ * s'anime en reculant ; les branches entrent par les angles du cadre.
  * - Mode scène : masque du plein écran vers le bandeau de la maquette.
  * - Mode empilé : masque ouvert depuis le centre du bandeau.
  */
 export function heroIntro(hero, { staged }) {
-  const img = hero.querySelector('[data-hero-photo] img');
+  const photo = hero.querySelector('[data-hero-photo]');
+  const img = photo.querySelector('img');
   const tl = gsap.timeline({ paused: true });
 
+  // Le masque (sur le cadre, fixe) se resserre pendant que la caméra recule :
+  // la photo dézoome et descend pour cadrer dans le bandeau la corniche, sa
+  // tour et le voilier.
   tl.fromTo(
-    img,
+    photo,
     { clipPath: staged ? FULL : 'inset(50% 50% 50% 50%)' },
     { clipPath: staged ? HERO_BAND : FULL, duration: 1.8, ease: 'power3.inOut' },
     0,
   )
-    // Les branches attendent que le masque ait bien entamé sa course.
-    .fromTo(hero.querySelectorAll('.Hero-pin, .Hero-pinFlou'), { autoAlpha: 0 }, {
-      autoAlpha: 1,
-      duration: 1.4,
-      ease: 'power1.out',
-    }, 0.8)
+    .fromTo(img, { scale: 1.3, yPercent: 0 }, {
+      duration: 1.8,
+      ease: 'power3.inOut',
+      scale: 1,
+      yPercent: staged ? HERO_SHIFT : 0,
+    }, 0)
+    // Les branches, au premier plan, entrent par les angles du cadre comme si
+    // le recul de la caméra les y faisait apparaître : elles partent hors
+    // champ, plus grandes, et glissent plus vite que la photo (parallaxe).
+    // (Masquées au chargement par le CSS, elles redeviennent visibles ici.)
+    .set(hero.querySelectorAll('.Hero-pin, .Hero-pinFlou'), { visibility: 'visible' }, 0)
+    .fromTo(hero.querySelector('.Hero-pin'), { scale: 1.5, xPercent: -45, yPercent: -60 }, {
+      duration: 1.8,
+      ease: 'power3.inOut',
+      scale: 1,
+      xPercent: 0,
+      yPercent: 0,
+    }, 0)
+    .fromTo(hero.querySelector('.Hero-pinFlou'), { scale: 1.6, xPercent: -50, yPercent: 60 }, {
+      duration: 1.8,
+      ease: 'power3.inOut',
+      scale: 1,
+      xPercent: 0,
+      yPercent: 0,
+    }, 0)
     .from(hero.querySelectorAll('.ScrollHint, .Hero-cta'), {
       duration: 1,
       ease: 'expo.out',

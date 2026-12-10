@@ -56,9 +56,11 @@
     aspect-ratio: 1546 / 360;
     order: 1;
 
+    // Bandeau cadré sur la corniche, sa tour et le voilier.
     img {
       height: 100%;
       object-fit: cover;
+      object-position: 50% 17%;
       width: 100%;
     }
   }
@@ -66,9 +68,8 @@
   &-pin {
     pointer-events: none;
     position: absolute;
-    right: -38%;
-    rotate: -12deg;
-    top: -130px;
+    right: -30%;
+    top: -110px;
     width: 120%;
     z-index: 3;
   }
@@ -251,6 +252,13 @@
     &-photo {
       @include place(0, 0, 1440, 870);
       aspect-ratio: auto;
+      overflow: hidden;
+
+      // Panorama décalé vers la gauche : le voilier ne touche pas le bord
+      // droit du bandeau.
+      img {
+        object-position: 59% 50%;
+      }
     }
 
     &-title {
@@ -276,17 +284,20 @@
       }
     }
 
-    // Branche calée sur la maquette : pomme de pin au-dessus du « î »,
-    // grappes d'aiguilles qui retombent sur la gauche du bandeau.
+    // Branche de la maquette (image 3, 1983 × 793 à -797, -57 dans le cadre
+    // 1672 × 941, ramené à 1440), pivotée autour de sa pointe droite : le côté
+    // gauche remonte et dégage la corniche, la dernière touffe d'aiguilles
+    // retombe dans le ciel du bandeau.
     &-pin {
-      @include place(-157, 31, 1162, 387);
+      @include place(-686, -49, 1707, 683);
       right: auto;
-      rotate: -12.2deg;
+      rotate: 14deg;
+      transform-origin: 96.7% 17.6%;
     }
 
     // Même branche, floue, au premier plan en bas à gauche.
     &-pinFlou {
-      @include place(-120, 650, 1000, 333);
+      @include place(-120, 600, 1000, 400);
       display: block;
       filter: blur(u(12));
       pointer-events: none;
