@@ -337,10 +337,12 @@
 }
 
 .Ile {
-  // Coordonnées de la maquette (cadre 1672 × 941) ramenées au canevas 1440.
+  // Coordonnées de la maquette (cadre 1672 × 941) ramenées au canevas 1440 :
+  // × 0,861, puis + 30 en hauteur, car ce cadre 16:9 ne fait que 810 de haut
+  // une fois ramené et le canevas (870) est centré à l'écran.
   @include staged {
     &-dune {
-      @include place(30, 231, 665, 334);
+      @include place(30, 261, 665, 334);
     }
 
     // Le haut de l'arche est calé à 3rem du haut de la fenêtre (et non du
@@ -351,7 +353,7 @@
     }
 
     &-sel {
-      @include place(449, 494, 348, 255);
+      @include place(449, 524, 348, 255);
     }
 
     &-title {
@@ -368,33 +370,33 @@
 
       &--1 {
         left: u(197);
-        top: u(127);
+        top: u(157);
       }
 
       &--2 {
         left: u(63);
-        top: u(207);
+        top: u(237);
       }
 
       &--3 {
         font-size: u(139);
         left: u(770);
         line-height: u(88.7);
-        top: u(605);
+        top: u(635);
       }
     }
 
     // Brin flou (flou bokeh du shader Figma, précalculé) puis brin net, au
     // premier plan devant les photos.
     &-lavandeFloue {
-      @include place(-487, 605, 1000, 500);
+      @include place(-487, 635, 1000, 500);
       display: block;
       pointer-events: none;
       z-index: 3;
     }
 
     &-lavande {
-      @include place(-213, 359, 908, 499);
+      @include place(-213, 389, 908, 499);
       display: block;
       pointer-events: none;
       z-index: 3;
