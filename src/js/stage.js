@@ -162,8 +162,11 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
       flowersOutAt = at + MOVE; // section en place
     } else {
       // Entrée par la droite, mêmes profondeurs ; les fenêtres s'ouvrent à
-      // l'iris pendant l'arrivée, puis le titre.
-      tl.fromTo(layers(scene), { x: (i, el) => vw() * depth(el) }, {
+      // l'iris pendant l'arrivée, puis le titre. Une fenêtre qui s'ouvre
+      // depuis son coin (vidéo du mimosa) ne glisse pas : elle est déjà calée
+      // en bas à gauche, seul son masque s'anime.
+      const sliding = [...layers(scene)].filter((el) => el.dataset.window !== 'corner');
+      tl.fromTo(sliding, { x: (i, el) => vw() * depth(el) }, {
         duration: MOVE,
         ease: 'power2.inOut',
         immediateRender: false,

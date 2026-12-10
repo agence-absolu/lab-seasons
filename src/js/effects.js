@@ -85,22 +85,25 @@ function charsIn(el, variant, aria = 'auto') {
  * départ (jamais de cercle qui deviendrait rectangle) :
  * - inset : la fenêtre grandit depuis son centre, aux proportions de son
  *   cadre ; une arche garde son haut en demi-cercle à chaque instant ;
+ * - corner : même principe, depuis le coin bas gauche ;
  * - inset-x : volets qui s'écartent à l'horizontale (bandeaux).
  * La photo reste immobile : seul le masque s'anime.
  */
-function windowMask(figure, p) {
-  const k = 1 - (2 * p) / 100; // part ouverte
+function windowMask(figure, p, fromCorner = false) {
+  // Depuis le coin bas gauche : seuls les bords haut et droit bougent.
+  const k = fromCorner ? 1 - p / 100 : 1 - (2 * p) / 100; // part ouverte
+  const box = fromCorner ? `${p}% ${p}% 0% 0%` : `${p}%`;
   if (figure.classList.contains('Window--arch')) {
     // Rayon = moitié de la largeur ouverte : demi-cercle au sommet.
     const r = (figure.offsetWidth * k) / 2;
-    return `inset(${p}% round ${r}px ${r}px 0 0)`;
+    return `inset(${box} round ${r}px ${r}px 0 0)`;
   }
   if (figure.classList.contains('Window--corner')) {
     // Angle haut droit seul, rayon = plus petit côté ouvert.
     const r = Math.min(figure.offsetWidth, figure.offsetHeight) * k;
-    return `inset(${p}% round 0 ${r}px 0 0)`;
+    return `inset(${box} round 0 ${r}px 0 0)`;
   }
-  return `inset(${p}%)`;
+  return `inset(${box})`;
 }
 
 export function windowOpen(figure, mode = figure.dataset.window) {
@@ -113,8 +116,10 @@ export function windowOpen(figure, mode = figure.dataset.window) {
     );
   }
 
-  const state = { p: 50 };
-  const render = () => { figure.style.clipPath = windowMask(figure, state.p); };
+  // corner : la fenêtre grandit depuis son coin bas gauche.
+  const fromCorner = mode === 'corner';
+  const state = { p: fromCorner ? 100 : 50 };
+  const render = () => { figure.style.clipPath = windowMask(figure, state.p, fromCorner); };
   render();
   return gsap.timeline().to(state, { duration: 1, ease: 'power3.inOut', onUpdate: render, p: 0 }, 0);
 }
