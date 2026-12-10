@@ -150,7 +150,9 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
       // Rangés sous l'écran et toujours visibles : hors champ, inutile de
       // les masquer, et la section peut disparaître sans les couper net.
       gsap.set(flowers, { visibility: 'visible', yPercent: 100 });
-      flowersAt = at + MOVE * 0.15;
+      // Quand la dune (2e fenêtre, ouverte de 0,2 à 0,8 × MOVE) a presque
+      // fini sa course.
+      flowersAt = at + MOVE * 0.65;
       flowersOutAt = at + MOVE; // section en place
     } else {
       // Entrée par la droite, mêmes profondeurs ; les fenêtres s'ouvrent à
