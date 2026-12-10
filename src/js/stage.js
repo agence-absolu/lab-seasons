@@ -188,11 +188,11 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
     switches.push(at + MOVE / 2);
 
     // Le paragraphe s'éclaire mot à mot, hors du scrub : l'animation se joue
-    // d'elle-même (1,6 s) dès la mi-arrivée de la section, cf. cues.
+    // d’elle-même (1,6 s) aux trois quarts de l’arrivée de la section, cf. cues.
     scene.querySelectorAll('[data-highlight]').forEach((text) => {
       const words = highlight(text).pause();
       words.timeScale(words.duration() / 1.6);
-      cues.push({ time: at + MOVE * 0.5, tween: words, on: false });
+      cues.push({ time: at + MOVE * 0.75, tween: words, on: false });
     });
 
     // Temps de lecture.
