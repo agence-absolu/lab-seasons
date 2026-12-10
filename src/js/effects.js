@@ -81,32 +81,34 @@ function charsIn(el, variant, aria = 'auto') {
 }
 
 /**
- * Ouverture des fenêtres photo, toujours rectangulaire (pas de cercle qui
- * deviendrait rectangle) :
- * - inset : la fenêtre s'ouvre depuis son centre, dans les deux sens ;
+ * Ouverture des fenêtres photo à l'iris, la forme finale respectée dès le
+ * départ (jamais de cercle qui deviendrait rectangle) :
+ * - inset : la fenêtre grandit depuis son centre, aux proportions de son
+ *   cadre ; une arche garde son haut en demi-cercle à chaque instant ;
  * - inset-x : volets qui s'écartent à l'horizontale (bandeaux).
- * Les arches gardent leur forme : leur arrondi (border-radius) découpe
- * l'ouverture.
+ * La photo reste immobile : seul le masque s'anime.
  */
-const WINDOW_FROM = {
-  inset: 'inset(50% 50% 50% 50%)',
-  'inset-x': 'inset(0% 50% 0% 50%)',
-};
-const WINDOW_TO = {
-  inset: 'inset(0% 0% 0% 0%)',
-  'inset-x': 'inset(0% 0% 0% 0%)',
-};
+function windowMask(figure, p) {
+  if (!figure.classList.contains('Window--arch')) return `inset(${p}%)`;
+  // Rayon = moitié de la largeur ouverte : demi-cercle au sommet.
+  const r = (figure.offsetWidth * (1 - (2 * p) / 100)) / 2;
+  return `inset(${p}% round ${r}px ${r}px 0 0)`;
+}
 
-// La photo reste immobile : seul le masque s'anime.
 export function windowOpen(figure, mode = figure.dataset.window) {
-  return gsap
-    .timeline()
-    .fromTo(
+  if (mode === 'inset-x') {
+    return gsap.timeline().fromTo(
       figure,
-      { clipPath: WINDOW_FROM[mode] },
-      { clipPath: WINDOW_TO[mode], duration: 1, ease: 'power3.inOut', immediateRender: true },
+      { clipPath: 'inset(0% 50% 0% 50%)' },
+      { clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'power3.inOut', immediateRender: true },
       0,
     );
+  }
+
+  const state = { p: 50 };
+  const render = () => { figure.style.clipPath = windowMask(figure, state.p); };
+  render();
+  return gsap.timeline().to(state, { duration: 1, ease: 'power3.inOut', onUpdate: render, p: 0 }, 0);
 }
 
 /**

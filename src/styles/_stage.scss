@@ -343,8 +343,11 @@
       @include place(30, 231, 665, 334);
     }
 
+    // Le haut de l'arche est calé à 3rem du haut de la fenêtre (et non du
+    // canevas, qui déborde quand l'écran est plus haut que la maquette).
     &-vague {
       @include place(769, 27, 496, 538);
+      top: calc(3rem - (100svh - #{u(870)}) / 2);
     }
 
     &-sel {
