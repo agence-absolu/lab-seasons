@@ -62,6 +62,9 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
   let flowersLeaveAt = Infinity;
   // Instants où la frise bascule d'un chapitre au suivant (mi-transition).
   const switches = [];
+  // Animations déclenchées (non scrubées) : jouées en dépassant leur instant,
+  // rembobinées en repassant en deçà.
+  const cues = [];
 
   // 1. Sortie de l'ouverture : le bandeau, l'élément flou et la branche
   //    partent vers la gauche, chacun à sa vitesse (data-depth,
@@ -184,11 +187,16 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
     tl.addLabel(`scene-${to}`, at + MOVE);
     switches.push(at + MOVE / 2);
 
-    // Temps de lecture : le paragraphe s'éclaire mot à mot.
-    const hold = at + MOVE;
+    // Le paragraphe s'éclaire mot à mot, hors du scrub : l'animation se joue
+    // d'elle-même (1,6 s) dès la mi-arrivée de la section, cf. cues.
     scene.querySelectorAll('[data-highlight]').forEach((text) => {
-      tl.add(highlight(text).timeScale(1 / (HOLD * 0.9)), hold);
+      const words = highlight(text).pause();
+      words.timeScale(words.duration() / 1.6);
+      cues.push({ time: at + MOVE * 0.5, tween: words, on: false });
     });
+
+    // Temps de lecture.
+    const hold = at + MOVE;
     tl.to({}, { duration: HOLD }, hold);
   }
 
@@ -227,6 +235,14 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
       ? tl.time() >= flowersAt && scroll >= scrollAt(flowersAt) && scroll < leave
       : scroll >= scrollAt(flowersOutAt) && scroll < leave;
     if (want !== flowersUp) moveFlowers(want);
+
+    cues.forEach((cue) => {
+      const on = scroll >= scrollAt(cue.time) && (cue.on || tl.time() >= cue.time);
+      if (on === cue.on) return;
+      cue.on = on;
+      if (on) cue.tween.timeScale(Math.abs(cue.tween.timeScale())).play();
+      else cue.tween.reverse();
+    });
   });
 
   // Frise des mois : chapitre courant, navigation au clic.
@@ -259,6 +275,7 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
 
   return () => {
     gsap.killTweensOf(flowers);
+    cues.forEach((cue) => cue.tween.progress(0).kill());
     gsap.set(flowers, { clearProps: 'transform,visibility' });
     timeline.destroy();
     stage.removeEventListener('click', onGoto);
