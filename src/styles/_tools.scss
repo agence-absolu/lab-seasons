@@ -1,0 +1,30 @@
+// Outils communs : unité de la scène, placement absolu, polices.
+
+// La scène est composée sur le cadre Figma (1440 × 870). En mode « scène »,
+// --u vaut un pixel de maquette, calé pour couvrir l'écran (façon cover).
+@function u($n) {
+  @return calc(var(--u) * #{$n});
+}
+
+// Placement d'un calque en coordonnées maquette.
+@mixin place($left, $top, $width: null, $height: null) {
+  @if $height { height: u($height); }
+  left: u($left);
+  position: absolute;
+  top: u($top);
+  @if $width { width: u($width); }
+}
+
+// Styles réservés au mode scène (grand écran paysage, animations permises).
+@mixin staged {
+  .is-staged & {
+    @content;
+  }
+}
+
+$serif: 'Gabriela Stencil', 'Didot', 'Bodoni 72', Georgia, serif;
+$sans: 'Gotham', 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+$dark: #111111;
+$darkgrey: #333333;
+$grey3: #e0e0e0;

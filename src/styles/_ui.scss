@@ -1,0 +1,287 @@
+@use 'tools' as *;
+
+// En-tête : logo officiel et icône de menu (non branchée dans la démo).
+.Header {
+  align-items: flex-start;
+  color: $dark;
+  display: flex;
+  justify-content: space-between;
+  left: 0;
+  padding: 20px 24px;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: 20;
+
+  > * {
+    pointer-events: auto;
+  }
+
+  &-menu {
+    background: currentColor;
+    height: 19px;
+    margin-top: 12px;
+    mask: url('../assets/svg/menu.svg') center / 100% 100% no-repeat;
+    width: 35px;
+  }
+
+  @include staged {
+    padding: u(21) u(75) 0;
+
+    &-menu {
+      height: u(19);
+      margin-top: u(19);
+      width: u(35);
+    }
+  }
+}
+
+// Logo en trois calques SVG (emblème, « Île de », « Noirmoutier »), teintés
+// par currentColor pour suivre la couleur d'encre du chapitre.
+.Logo {
+  aspect-ratio: 243.1 / 98.6;
+  display: block;
+  position: relative;
+  width: 120px;
+
+  > span {
+    background: currentColor;
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: 100% 100%;
+    position: absolute;
+  }
+
+  &-embleme {
+    inset: 0 74.72% 0 0;
+    mask-image: url('../assets/svg/logo-embleme.svg');
+  }
+
+  &-ile {
+    inset: 45.3% 49.31% 40.31% 29.25%;
+    mask-image: url('../assets/svg/logo-ile-de.svg');
+  }
+
+  &-nom {
+    inset: 64.57% 0 13.28% 28.82%;
+    mask-image: url('../assets/svg/logo-noirmoutier.svg');
+  }
+
+  @include staged {
+    width: u(143);
+  }
+}
+
+// Grands titres éditoriaux (Gabriela Stencil Black).
+.Title {
+  font-family: $serif;
+  font-size: clamp(44px, 11vw, 88px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
+.Kicker {
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  line-height: 1.6;
+  text-transform: uppercase;
+
+  &--rule::before {
+    background: currentColor;
+    content: '';
+    display: block;
+    height: 1px;
+    margin-bottom: 18px;
+    width: 32px;
+  }
+
+  @include staged {
+    font-size: u(13);
+
+    &--rule::before {
+      margin-bottom: u(18);
+      width: u(32);
+    }
+  }
+}
+
+.Lead {
+  font-size: 17px;
+  line-height: 1.4;
+
+  @include staged {
+    font-size: u(17);
+  }
+}
+
+// Flèche fine (lien « Découvrir les saisons », boutons encadrés).
+.LinkArrow {
+  align-items: center;
+  display: inline-flex;
+  font-size: 12px;
+  gap: 28px;
+  letter-spacing: 0.2em;
+  line-height: 1.4;
+  text-decoration: none;
+  text-transform: uppercase;
+
+  &-icon {
+    background: currentColor;
+    display: inline-block;
+    flex: none;
+    height: 1px;
+    position: relative;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    width: 30px;
+
+    &::after {
+      border-right: 1px solid currentColor;
+      border-top: 1px solid currentColor;
+      content: '';
+      height: 8px;
+      position: absolute;
+      right: 0;
+      top: -4px;
+      transform: rotate(45deg);
+      width: 8px;
+    }
+  }
+
+  &:hover &-icon,
+  &:focus-visible &-icon {
+    transform: translateX(6px);
+  }
+
+  @include staged {
+    font-size: u(12);
+  }
+}
+
+.LinkBox {
+  align-items: center;
+  border: 1px solid currentColor;
+  display: inline-flex;
+  font-size: 12px;
+  gap: 18px;
+  letter-spacing: 0.15em;
+  padding: 14px 22px;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 0.3s, color 0.3s;
+
+  .LinkArrow-icon {
+    width: 18px;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+
+  @include staged {
+    font-size: u(12);
+    padding: u(14) u(22);
+  }
+}
+
+.LinkCircle {
+  align-items: center;
+  display: inline-flex;
+  font-size: 12px;
+  gap: 20px;
+  letter-spacing: 0.2em;
+  text-decoration: none;
+  text-transform: uppercase;
+
+  &-icon {
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    flex: none;
+    height: 44px;
+    position: relative;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    width: 44px;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+    }
+
+    &::before {
+      background: currentColor;
+      height: 1px;
+      left: 13px;
+      top: 50%;
+      width: 17px;
+    }
+
+    &::after {
+      border-right: 1px solid currentColor;
+      border-top: 1px solid currentColor;
+      height: 7px;
+      right: 13px;
+      top: calc(50% - 3px);
+      transform: rotate(45deg);
+      width: 7px;
+    }
+  }
+
+  &:hover &-icon,
+  &:focus-visible &-icon {
+    transform: rotate(-45deg);
+  }
+
+  @include staged {
+    font-size: u(12);
+  }
+}
+
+.RoundButton {
+  align-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  display: inline-flex;
+  font-size: 26px;
+  height: 44px;
+  justify-content: center;
+  line-height: 1;
+  transition: background-color 0.3s, color 0.3s;
+  width: 44px;
+
+  &:hover,
+  &:focus-visible {
+    background: $dark;
+    color: #ffffff;
+  }
+
+  > span {
+    margin-top: -3px;
+  }
+}
+
+// Fenêtres photo : rectangle ou arche, ouvertes à l'iris par le JS.
+.Window {
+  overflow: hidden;
+  position: relative;
+
+  img {
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  &--arch {
+    border-radius: 999px 999px 0 0;
+  }
+}
+
+.ScrollHint {
+  background: currentColor;
+  display: block;
+  height: 46px;
+  mask: url('../assets/svg/scroll.svg') center / 100% 100% no-repeat;
+  width: 23px;
+}

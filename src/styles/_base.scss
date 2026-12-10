@@ -1,0 +1,121 @@
+@use 'tools' as *;
+
+// Polices du site de l'île (thème Drupal noirmoutier).
+@font-face {
+  font-display: swap;
+  font-family: 'Gabriela Stencil';
+  font-weight: 900;
+  src: url('../assets/fonts/GabrielaStencil-Black.woff2') format('woff2');
+}
+
+@font-face {
+  font-display: swap;
+  font-family: 'Gotham';
+  font-weight: 400;
+  src: url('../assets/fonts/Gotham-Book.woff2') format('woff2');
+}
+
+@font-face {
+  font-display: swap;
+  font-family: 'Gotham';
+  font-weight: 700;
+  src: url('../assets/fonts/Gotham-Bold.woff2') format('woff2');
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+
+  &.lenis {
+    height: auto;
+  }
+
+  &.is-loading .Hero-title {
+    visibility: hidden;
+  }
+
+  // Sans titre ni branches avant l'intro : le visuel démarre en plein écran.
+  &.is-staged.is-loading .Hero-pin,
+  &.is-staged.is-loading .Hero-pinFlou {
+    visibility: hidden;
+  }
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  background: #ffffff;
+  color: $dark;
+  font-family: $sans;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+figure {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.visually-hidden {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.SkipLink {
+  background: $dark;
+  color: #ffffff;
+  left: 16px;
+  padding: 10px 16px;
+  position: fixed;
+  top: 16px;
+  transform: translateY(-200%);
+  z-index: 100;
+
+  &:focus {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

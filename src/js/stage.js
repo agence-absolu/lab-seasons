@@ -1,0 +1,205 @@
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { highlight, titleIn, windowOpen } from './effects.js';
+import { coversMonth } from './moments.js';
+import { createTimeline } from './timeline.js';
+
+// Durées en unités de timeline (le scroll les étire, cf. SCROLL_PER_UNIT).
+const MOVE = 1.4; // passage d'un chapitre au suivant
+const HOLD = 0.8; // temps de lecture d'un chapitre
+const CLOSE = 0.8; // fermeture du bandeau d'ouverture
+const HERO_OVERLAP = 0.35; // part de la fermeture jouée avant l'entrée de la section 2
+const SCROLL_PER_UNIT = 0.85; // hauteur d'écran parcourue par unité
+
+const depth = (el) => Number(el.dataset.depth) || 1;
+const vw = () => window.innerWidth;
+
+// Masque du visuel d'ouverture au repos : le bandeau de la maquette.
+export const HERO_BAND = 'inset(32% 3.75% 32.4% 3.75%)';
+// Fermé : les quatre bords se rejoignent au centre du bandeau.
+const HERO_BAND_CLOSED = 'inset(49.8% 50% 50.2% 50%)';
+
+/**
+ * Mode scène : la section est épinglée et les chapitres défilent
+ * latéralement au scroll, chaque calque à sa propre vitesse (data-depth),
+ * pendant que le fond et l'encre changent de couleur — le principe du
+ * prototype Figma, en continu plutôt qu'au clavier.
+ */
+export function createStage(stage, { lenis, onCalendarMonth }) {
+  const scenes = [...stage.querySelectorAll('[data-scene]')];
+  const colors = scenes.map((scene) => {
+    const style = getComputedStyle(scene);
+    return {
+      bg: style.getPropertyValue('--scene-bg').trim(),
+      ink: style.getPropertyValue('--scene-ink').trim(),
+    };
+  });
+  const layers = (scene) => scene.querySelectorAll('[data-depth]');
+
+  // Fond et encre (logo, menu) animés sur deux éléments non épinglés : sur
+  // l'élément épinglé, ScrollTrigger rétablit ses styles en ligne à chaque
+  // recalcul et les couleurs repartaient à vide.
+  const backdrop = stage.querySelector('.Stage-backdrop');
+  const header = stage.querySelector('.Header');
+  gsap.set(backdrop, { backgroundColor: colors[0].bg });
+  gsap.set(header, { color: colors[0].ink });
+
+  // La frise des mois n'apparaît qu'à partir du deuxième chapitre.
+  const nav = stage.querySelector('[data-timeline]');
+  gsap.set(nav, { autoAlpha: 0, yPercent: 100 });
+  gsap.set(scenes.slice(1), { autoAlpha: 0 });
+
+  const tl = gsap.timeline({ defaults: { ease: 'none' } });
+  // Instants où la frise bascule d'un chapitre au suivant (mi-transition).
+  const switches = [];
+
+  // 1. Sortie de l'ouverture, tout en même temps : le bandeau se ferme à
+  //    l'iris (ses quatre bords se rejoignent en son centre), le titre s'en
+  //    va par le haut et par le bas, les branches s'effacent.
+  const hero = scenes[0];
+  const closeAt = HOLD / 2;
+  tl.addLabel('scene-0', 0)
+    .fromTo(
+      hero.querySelector('[data-hero-photo] img'),
+      { clipPath: HERO_BAND },
+      { clipPath: HERO_BAND_CLOSED, duration: CLOSE, ease: 'power2.inOut', immediateRender: false },
+      closeAt,
+    )
+    // Valeurs de départ explicites : l'intro anime encore ces éléments quand
+    // ScrollTrigger calcule la timeline, il ne faut pas en hériter.
+    .fromTo(hero.querySelector('[data-hero-line="1"]'), { yPercent: 0 }, {
+      duration: CLOSE, ease: 'power2.in', immediateRender: false, yPercent: -260,
+    }, closeAt)
+    .fromTo(hero.querySelector('[data-hero-line="2"]'), { yPercent: 0 }, {
+      duration: CLOSE, ease: 'power2.in', immediateRender: false, yPercent: 260,
+    }, closeAt)
+    .fromTo(hero.querySelectorAll('.Hero-pin, .Hero-pinFlou, .ScrollHint, .Hero-cta'), { autoAlpha: 1 }, {
+      autoAlpha: 0, duration: CLOSE * 0.7, immediateRender: false,
+    }, closeAt);
+
+  // 2. Passages d'un chapitre au suivant.
+  for (let to = 1; to < scenes.length; to += 1) {
+    const from = to - 1;
+    const scene = scenes[to];
+    // La deuxième section entre avant la fin de la fermeture de l'ouverture.
+    const at = from === 0 ? closeAt + CLOSE * HERO_OVERLAP : tl.duration();
+
+    if (from === 0) {
+      tl.fromTo(nav, { autoAlpha: 0, yPercent: 100 }, {
+        autoAlpha: 1,
+        duration: MOVE * 0.5,
+        ease: 'power2.out',
+        immediateRender: false,
+        yPercent: 0,
+      }, at + MOVE * 0.5);
+    }
+
+    // Sortie à gauche, chaque calque à sa vitesse (l'ouverture sort par
+    // elle-même, cf. étape 1).
+    if (from > 0) tl.to(layers(scenes[from]), {
+      duration: MOVE,
+      ease: 'power2.inOut',
+      x: (i, el) => -vw() * depth(el),
+    }, at);
+
+    // Fond et encre (logo, menu) du chapitre suivant.
+    tl.fromTo(backdrop, { backgroundColor: colors[from].bg }, {
+      backgroundColor: colors[to].bg,
+      duration: MOVE * 0.6,
+      immediateRender: false,
+    }, at + MOVE * 0.2)
+      .fromTo(header, { color: colors[from].ink }, {
+        color: colors[to].ink,
+        duration: MOVE * 0.6,
+        immediateRender: false,
+      }, at + MOVE * 0.2);
+
+    tl.set(scene, { autoAlpha: 1 }, at);
+
+    if (to === 1) {
+      // Deuxième section : rien ne glisse. Les fenêtres s'ouvrent à l'iris
+      // l'une après l'autre, le titre se déplie, le texte apparaît.
+      scene.querySelectorAll('[data-window]').forEach((figure, i) => {
+        tl.add(windowOpen(figure).timeScale(1 / (MOVE * 0.6)), at + MOVE * i * 0.25);
+      });
+      scene.querySelectorAll('[data-title]').forEach((title) => {
+        tl.add(titleIn(title).timeScale(1 / (MOVE * 0.5)), at + MOVE * 0.3);
+      });
+      tl.fromTo(scene.querySelectorAll('[data-highlight]'), { autoAlpha: 0 }, {
+        autoAlpha: 1,
+        duration: MOVE * 0.4,
+        immediateRender: false,
+      }, at + MOVE * 0.5);
+    } else {
+      // Entrée par la droite, mêmes profondeurs ; les fenêtres s'ouvrent à
+      // l'iris pendant l'arrivée, puis le titre.
+      tl.fromTo(layers(scene), { x: (i, el) => vw() * depth(el) }, {
+        duration: MOVE,
+        ease: 'power2.inOut',
+        immediateRender: false,
+        x: 0,
+      }, at);
+      scene.querySelectorAll('[data-window]').forEach((figure, i) => {
+        tl.add(windowOpen(figure).timeScale(1 / (MOVE * 0.6)), at + MOVE * (0.3 + i * 0.12));
+      });
+      scene.querySelectorAll('[data-title]').forEach((title) => {
+        tl.add(titleIn(title).timeScale(1 / (MOVE * 0.5)), at + MOVE * 0.5);
+      });
+    }
+
+    tl.set(scenes[from], { autoAlpha: 0 }, at + MOVE);
+    tl.addLabel(`scene-${to}`, at + MOVE);
+    switches.push(at + MOVE / 2);
+
+    // Temps de lecture : le paragraphe s'éclaire mot à mot.
+    const hold = at + MOVE;
+    scene.querySelectorAll('[data-highlight]').forEach((text) => {
+      tl.add(highlight(text).timeScale(1 / (HOLD * 0.9)), hold);
+    });
+    tl.to({}, { duration: HOLD }, hold);
+  }
+
+  const trigger = ScrollTrigger.create({
+    animation: tl,
+    end: () => `+=${tl.duration() * window.innerHeight * SCROLL_PER_UNIT}`,
+    invalidateOnRefresh: true,
+    onUpdate: () => syncTimeline(),
+    pin: true,
+    scrub: 1,
+    start: 'top top',
+    trigger: stage,
+  });
+
+  // Frise des mois : chapitre courant, navigation au clic.
+  const goTo = (index) => {
+    lenis.scrollTo(trigger.labelToScroll(`scene-${index}`), { duration: 2 });
+  };
+  const timeline = createTimeline(nav, {
+    onMonth: (month) => {
+      const index = scenes.findIndex((scene) => coversMonth(scene.dataset.moment, month));
+      if (index >= 0) goTo(index);
+      else onCalendarMonth(month);
+    },
+  });
+
+  function syncTimeline({ immediate = false } = {}) {
+    const index = switches.filter((time) => tl.time() >= time).length;
+    timeline.set(scenes[index].dataset.moment, { immediate });
+  }
+  syncTimeline({ immediate: true });
+
+  // Liens internes vers un chapitre (« Découvrir les saisons »).
+  const onGoto = (event) => {
+    const link = event.target.closest('[data-goto]');
+    if (!link) return;
+    event.preventDefault();
+    event.stopPropagation();
+    goTo(Number(link.dataset.goto));
+  };
+  stage.addEventListener('click', onGoto);
+
+  return () => {
+    timeline.destroy();
+    stage.removeEventListener('click', onGoto);
+  };
+}

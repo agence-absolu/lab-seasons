@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Une île à vivre toute l’année — Noirmoutier · Lab Absolu</title>
+    <meta name="description" content="Landing saisonnière de l’île de Noirmoutier : une île à vivre toute l’année. Démo du Lab Absolu." />
+    <link rel="preload" href="/src/assets/fonts/GabrielaStencil-Black.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/assets/fonts/Gotham-Book.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/assets/img/bandeau-mer.jpg" as="image" fetchpriority="high" />
+    <script>
+      // Mode posé avant le premier rendu (même requête que src/main.js) ; le
+      // titre d'ouverture reste masqué jusqu'aux polices, puis s'anime.
+      document.documentElement.classList.add('is-loading');
+      if (matchMedia('(min-width: 1024px) and (min-aspect-ratio: 13/10) and (prefers-reduced-motion: no-preference)').matches) {
+        document.documentElement.classList.add('is-staged');
+      }
+    </script>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <a class="SkipLink" href="#calendrier">Aller au calendrier des saisons</a>
+
+    <main id="top">
+      <!--
+        La scène : en grand écran paysage, les chapitres se superposent et
+        défilent latéralement au scroll (principe du prototype Figma).
+        Ailleurs — mobile, tablette portrait, mouvement réduit — ce sont des
+        sections empilées classiques.
+      -->
+      <div class="Stage" data-stage>
+        <div class="Stage-backdrop" aria-hidden="true"></div>
+        <header class="Header">
+          <a class="Logo" href="#top" aria-label="Île de Noirmoutier — retour en haut de page">
+            <span class="Logo-embleme"></span>
+            <span class="Logo-ile"></span>
+            <span class="Logo-nom"></span>
+          </a>
+          <span class="Header-menu" aria-hidden="true"></span>
+        </header>
+
+        <!-- 01 · Une île à vivre toute l'année -->
+        <section class="Scene Scene--hero" data-scene data-moment="intro" aria-labelledby="titre-hero">
+          <div class="Scene-canvas">
+            <div class="Hero-photo" data-depth="1" data-hero-photo>
+              <img src="/src/assets/img/bandeau-mer.jpg" fetchpriority="high" width="2800" height="652" alt="Baie de Noirmoutier : plage bordée de pins et de villas, voilier au large" />
+            </div>
+            <h1 class="Hero-title" id="titre-hero">
+              <span class="Hero-line Hero-line--1" data-hero-line="1">Une île à vivre</span>
+              <span class="Hero-line Hero-line--2" data-hero-line="2">toute l’année</span>
+            </h1>
+            <img class="Hero-pin" data-depth="1.5" src="/src/assets/img/pin.webp" width="1600" height="533" alt="" />
+            <img class="Hero-pinFlou" data-depth="2" src="/src/assets/img/pin.webp" width="1600" height="533" alt="" />
+            <span class="ScrollHint" data-depth="1" aria-hidden="true"></span>
+            <a class="LinkArrow Hero-cta" data-depth="1.1" href="#saison-mimosa" data-goto="2">
+              <span>Découvrir<br />les saisons</span>
+              <span class="LinkArrow-icon" aria-hidden="true"></span>
+            </a>
+          </div>
+        </section>
+
+        <!-- 02 · La même île, jamais la même histoire -->
+        <section class="Scene Scene--ile" data-scene data-moment="intro" aria-labelledby="titre-ile">
+          <div class="Scene-canvas">
+            <figure class="Window Ile-aerien" data-depth="0.8" data-window="inset">
+              <img src="/src/assets/img/vue-aerienne.jpg" width="852" height="457" alt="Vue aérienne des marais salants et du moulin de la Guérinière" />
+            </figure>
+            <figure class="Window Ile-sel" data-depth="1.25" data-window="inset">
+              <img src="/src/assets/img/sel-cristaux.jpg" width="506" height="252" alt="Cristaux de sel de Noirmoutier" />
+            </figure>
+            <h2 class="Title Ile-title" id="titre-ile" data-depth="1" data-title="fold">La même île,<br />jamais la même<br />histoire</h2>
+            <p class="Lead Ile-text" data-depth="1.1" data-highlight>Il y a l’île des grandes vacances, et toutes les autres. Celle qui se couvre de mimosas en janvier, celle que la mer dévoile aux grandes marées, celle qui se goûte au printemps et se savoure au calme de l’automne. À chaque saison, ses trouvailles.</p>
+          </div>
+        </section>
+
+        <!-- 03 · Quand l'hiver se met à fleurir -->
+        <section class="Scene Scene--mimosa" id="saison-mimosa" data-scene data-moment="mimosa" aria-labelledby="titre-mimosa">
+          <div class="Scene-canvas">
+            <figure class="Window Mimosa-photo" data-depth="0.8" data-window="inset">
+              <img src="/src/assets/img/mimosa-rue.jpg" width="1600" height="900" alt="Mimosa en fleur devant un mur blanchi à la chaux" />
+            </figure>
+            <img class="Mimosa-brancheFloue" data-depth="1.8" src="/src/assets/img/mimosa-branche.webp" width="1400" height="700" alt="" />
+            <img class="Mimosa-branche" data-depth="1.35" src="/src/assets/img/mimosa-branche.webp" width="1400" height="700" alt="" />
+            <p class="Kicker Mimosa-kicker" data-depth="1">Janvier — Février</p>
+            <h2 class="Mimosa-title" id="titre-mimosa" data-depth="1" data-title="bloom">
+              <span class="Mimosa-line Mimosa-line--1">Quand l’hiver</span>
+              <span class="Mimosa-line Mimosa-line--2">se met à</span>
+              <span class="Mimosa-line Mimosa-line--3">fleurir</span>
+            </h2>
+            <p class="Lead Mimosa-text" data-depth="1.1" data-highlight>Alors que l’hiver s’installe ailleurs, les mimosas colorent les chemins de Noirmoutier. Une parenthèse lumineuse au cœur de la saison froide.</p>
+            <a class="LinkCircle Mimosa-cta" data-depth="1.2" href="#calendrier">
+              <span class="LinkCircle-icon" aria-hidden="true"></span>
+              Découvrir l’île en hiver
+            </a>
+          </div>
+        </section>
+
+        <!-- 04 · Le printemps se savoure -->
+        <section class="Scene Scene--printemps" data-scene data-moment="primeurs" aria-labelledby="titre-printemps">
+          <div class="Scene-canvas">
+            <figure class="Window Printemps-champ" data-depth="0.8" data-window="inset-x">
+              <img src="/src/assets/img/printemps-champ.jpg" width="824" height="197" alt="Champs de pommes de terre et moulin sous le ciel de printemps" />
+            </figure>
+            <figure class="Window Window--arch Printemps-recolte" data-depth="1.2" data-window="inset">
+              <img src="/src/assets/img/printemps-recolte.jpg" width="537" height="762" alt="Mains récoltant des pommes de terre nouvelles" />
+            </figure>
+            <h2 class="Title Printemps-title" id="titre-printemps" data-depth="1" data-title="rise">Le printemps<br />se savoure</h2>
+            <p class="Kicker Kicker--rule Printemps-text" data-depth="1.1">Les pommes de terre nouvelles de Noirmoutier, un goût de printemps unique.</p>
+            <a class="LinkBox Printemps-cta" data-depth="1.15" href="#calendrier">
+              À la rencontre des producteurs
+              <span class="LinkArrow-icon" aria-hidden="true"></span>
+            </a>
+          </div>
+        </section>
+
+        <!-- 05 · L'été n'a pas dit son dernier mot -->
+        <section class="Scene Scene--ete" data-scene data-moment="septembre" aria-labelledby="titre-ete">
+          <div class="Scene-canvas">
+            <figure class="Window Ete-mer" data-depth="0.8" data-window="inset-x">
+              <img src="/src/assets/img/ete-mer.jpg" width="633" height="227" alt="Voilier au large d’une plage de sable" />
+            </figure>
+            <figure class="Window Window--arch Ete-cabanes" data-depth="1.2" data-window="inset">
+              <img src="/src/assets/img/ete-cabanes.jpg" width="344" height="616" alt="Cabanes de plage blanches dans les oyats" />
+            </figure>
+            <p class="Kicker Kicker--rule Ete-kicker" data-depth="1">Septembre</p>
+            <h2 class="Title Ete-title" id="titre-ete" data-depth="1" data-title="scatter">L’été n’a pas dit<br />son dernier mot</h2>
+            <a class="LinkBox Ete-cta" data-depth="1.15" href="#calendrier">
+              S’évader en septembre
+              <span class="LinkArrow-icon" aria-hidden="true"></span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Frise des mois : suit le chapitre affiché (composant Calendar / Navigation) -->
+        <nav class="Timeline" aria-label="Les saisons de l’île" data-timeline>
+          <p class="Timeline-label" data-timeline-label aria-live="polite"></p>
+          <ol class="Timeline-months">
+            <li><button class="Timeline-month" type="button" data-month="0" aria-label="Janvier">Janv.</button></li>
+            <li><button class="Timeline-month" type="button" data-month="1" aria-label="Février">Févr.</button></li>
+            <li><button class="Timeline-month" type="button" data-month="2" aria-label="Mars">Mars</button></li>
+            <li><button class="Timeline-month" type="button" data-month="3" aria-label="Avril">Avr.</button></li>
+            <li><button class="Timeline-month" type="button" data-month="4" aria-label="Mai">Mai</button></li>
+            <li><button class="Timeline-month" type="button" data-month="5" aria-label="Juin">Juin</button></li>
+            <li><button class="Timeline-month" type="button" data-month="6" aria-label="Juillet">Juil.</button></li>
+            <li><button class="Timeline-month" type="button" data-month="7" aria-label="Août">Août</button></li>
+            <li><button class="Timeline-month" type="button" data-month="8" aria-label="Septembre">Sept.</button></li>
+            <li><button class="Timeline-month" type="button" data-month="9" aria-label="Octobre">Oct.</button></li>
+            <li><button class="Timeline-month" type="button" data-month="10" aria-label="Novembre">Nov.</button></li>
+            <li><button class="Timeline-month" type="button" data-month="11" aria-label="Décembre">Déc.</button></li>
+          </ol>
+          <div class="Timeline-rail" aria-hidden="true">
+            <span class="Timeline-segment" data-segment="0"></span>
+            <span class="Timeline-segment" data-segment="1"></span>
+          </div>
+        </nav>
+      </div>
+
+      <!-- 06 · Et vous, quand viendrez-vous ? -->
+      <section class="Calendar" id="calendrier" aria-labelledby="titre-calendrier" tabindex="-1">
+        <div class="Calendar-head">
+          <span class="Logo Logo--stacked" aria-hidden="true">
+            <span class="Logo-embleme"></span>
+            <span class="Logo-ile"></span>
+            <span class="Logo-nom"></span>
+          </span>
+          <h2 class="Title Calendar-title" id="titre-calendrier" data-title="fold">Et vous,<br />quand viendrez-vous&nbsp;?</h2>
+          <p class="Calendar-text">Douze mois, autant d’occasions de vivre Noirmoutier autrement. À chaque saison, l’île révèle une nouvelle facette.</p>
+          <div class="Calendar-arrows">
+            <button class="RoundButton" type="button" data-months-prev aria-label="Mois précédent"><span aria-hidden="true">&lsaquo;</span></button>
+            <button class="RoundButton" type="button" data-months-next aria-label="Mois suivant"><span aria-hidden="true">&rsaquo;</span></button>
+          </div>
+        </div>
+
+        <ul class="Months" data-months>
+          <li class="Month"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/01.jpg" width="117" height="265" alt="" loading="lazy" /></span><span class="Month-label">Jan<span class="visually-hidden">vier</span></span></button></li>
+          <li class="Month Month--arch"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/02.jpg" width="118" height="220" alt="" loading="lazy" /></span><span class="Month-label">Fév<span class="visually-hidden">rier</span></span></button></li>
+          <li class="Month Month--arch"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/03.jpg" width="266" height="226" alt="" loading="lazy" /></span><span class="Month-label">Mars</span></button></li>
+          <li class="Month"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/04.jpg" width="115" height="265" alt="" loading="lazy" /></span><span class="Month-label">Avr<span class="visually-hidden">il</span></span></button></li>
+          <li class="Month Month--arch"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/05.jpg" width="115" height="220" alt="" loading="lazy" /></span><span class="Month-label">Mai</span></button></li>
+          <li class="Month"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/06.jpg" width="117" height="265" alt="" loading="lazy" /></span><span class="Month-label">Jun<span class="visually-hidden">i</span></span></button></li>
+          <li class="Month Month--arch"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/07.jpg" width="117" height="220" alt="" loading="lazy" /></span><span class="Month-label">Jul<span class="visually-hidden">let</span></span></button></li>
+          <li class="Month"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/08.jpg" width="117" height="265" alt="" loading="lazy" /></span><span class="Month-label">Aoû<span class="visually-hidden">t</span></span></button></li>
+          <li class="Month Month--arch"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/09.jpg" width="117" height="220" alt="" loading="lazy" /></span><span class="Month-label">Sep<span class="visually-hidden">tembre</span></span></button></li>
+          <li class="Month"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/10.jpg" width="120" height="265" alt="" loading="lazy" /></span><span class="Month-label">Oct<span class="visually-hidden">obre</span></span></button></li>
+          <li class="Month Month--arch"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/11.jpg" width="123" height="220" alt="" loading="lazy" /></span><span class="Month-label">Nov<span class="visually-hidden">embre</span></span></button></li>
+          <li class="Month"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/12.jpg" width="123" height="265" alt="" loading="lazy" /></span><span class="Month-label">Déc<span class="visually-hidden">embre</span></span></button></li>
+        </ul>
+
+        <a class="LinkBox Calendar-cta" href="#top">
+          Explorer le calendrier
+          <span class="LinkArrow-icon" aria-hidden="true"></span>
+        </a>
+      </section>
+    </main>
+  </body>
+</html>

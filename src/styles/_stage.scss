@@ -1,0 +1,451 @@
+@use 'tools' as *;
+
+// Couleurs de chaque chapitre : le JS les relit pour animer le fond et l'encre.
+.Scene {
+  &--hero { --scene-bg: #acbcc8; --scene-ink: #{$dark}; }
+  &--ile { --scene-bg: #ffffff; --scene-ink: #{$dark}; }
+  &--mimosa { --scene-bg: #8c9f80; --scene-ink: #ffffff; }
+  &--printemps { --scene-bg: #3b2c21; --scene-ink: #f4ecdf; }
+  &--ete { --scene-bg: #b3cde0; --scene-ink: #1c2530; }
+}
+
+// ---------------------------------------------------------------------------
+// Mode par défaut : sections empilées (mobile, portrait, mouvement réduit)
+// ---------------------------------------------------------------------------
+.Stage {
+  position: relative;
+}
+
+.Scene {
+  background: var(--scene-bg);
+  color: var(--scene-ink);
+  overflow: hidden;
+  padding: 120px 24px 72px;
+  position: relative;
+
+  &-canvas {
+    display: grid;
+    gap: 28px;
+    margin: 0 auto;
+    max-width: 760px;
+    position: relative;
+  }
+
+  &--hero {
+    min-height: 100svh;
+    padding-top: 150px;
+  }
+}
+
+.Hero {
+  &-title {
+    font-family: $serif;
+    font-size: clamp(48px, 13vw, 110px);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    position: relative;
+    z-index: 4;
+  }
+
+  &-line {
+    display: block;
+  }
+
+  &-photo {
+    aspect-ratio: 1546 / 360;
+    order: 1;
+
+    img {
+      height: 100%;
+      object-fit: cover;
+      width: 100%;
+    }
+  }
+
+  &-pin {
+    pointer-events: none;
+    position: absolute;
+    right: -38%;
+    rotate: -12deg;
+    top: -130px;
+    width: 120%;
+    z-index: 3;
+  }
+
+  &-pinFlou {
+    display: none;
+  }
+
+  &-cta {
+    order: 2;
+  }
+}
+
+.ScrollHint {
+  display: none;
+}
+
+.Ile {
+  &-aerien {
+    aspect-ratio: 733 / 393;
+  }
+
+  &-sel {
+    aspect-ratio: 453 / 236;
+    background: #ffffff;
+    margin: -80px 0 0 8%;
+    padding: 8px;
+    width: 70%;
+  }
+}
+
+.Mimosa {
+  &-photo {
+    aspect-ratio: 991 / 518;
+    order: 1;
+  }
+
+  &-branche {
+    pointer-events: none;
+    position: absolute;
+    right: -45%;
+    rotate: -8.3deg;
+    top: -150px;
+    width: 150%;
+    z-index: 3;
+  }
+
+  &-brancheFloue {
+    display: none;
+  }
+
+  &-title {
+    font-weight: 900;
+    line-height: 1;
+    position: relative;
+    z-index: 4;
+  }
+
+  &-line {
+    display: block;
+    font-family: $serif;
+    font-size: clamp(44px, 11vw, 88px);
+    letter-spacing: -0.03em;
+
+    &--2 {
+      font-family: $sans;
+      font-size: clamp(28px, 7vw, 56px);
+      font-weight: 400;
+      padding-left: 0.9em;
+      text-transform: uppercase;
+    }
+
+    &--3 {
+      padding-left: 1.2em;
+    }
+  }
+
+  &-text,
+  &-cta {
+    order: 2;
+  }
+}
+
+.Printemps {
+  &-champ {
+    aspect-ratio: 824 / 197;
+  }
+
+  &-recolte {
+    aspect-ratio: 400 / 568;
+    justify-self: end;
+    width: 72%;
+  }
+
+  &-cta {
+    justify-self: start;
+  }
+}
+
+.Ete {
+  &-mer {
+    aspect-ratio: 633 / 227;
+    order: 1;
+  }
+
+  &-cabanes {
+    aspect-ratio: 300 / 537;
+    justify-self: end;
+    margin-top: -120px;
+    order: 2;
+    width: 55%;
+  }
+
+  &-cta {
+    justify-self: start;
+    order: 3;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Mode scène : chapitres superposés, composés sur le cadre 1440 × 870
+// ---------------------------------------------------------------------------
+.Stage {
+  &-backdrop {
+    display: none;
+  }
+
+  @include staged {
+    --u: max(calc(100vw / 1440), calc(100svh / 870));
+    height: 100svh;
+    overflow: hidden;
+
+    // Fond animé par la timeline (couleur du chapitre courant).
+    &-backdrop {
+      background: #acbcc8;
+      display: block;
+      inset: 0;
+      position: absolute;
+    }
+  }
+}
+
+.Scene {
+  @include staged {
+    background: none;
+    inset: 0;
+    min-height: 0;
+    padding: 0;
+    position: absolute;
+
+    &-canvas {
+      display: block;
+      height: u(870);
+      left: 50%;
+      max-width: none;
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: u(1440);
+    }
+
+    // Les éléments CSS-only (ordre, marges) du mode empilé ne s'appliquent plus.
+    .Scene-canvas > * {
+      margin: 0;
+      order: 0;
+    }
+
+    // Seule l'ouverture est visible au chargement ; la timeline affiche les
+    // chapitres suivants (styles en ligne, prioritaires) à leur tour.
+    &:not(.Scene--hero) {
+      visibility: hidden;
+    }
+  }
+}
+
+.Hero {
+  @include staged {
+    // Visuel plein écran, fixe : seul son masque bouge (le JS le resserre
+    // jusqu'au bandeau entre les deux lignes du titre).
+    &-photo {
+      @include place(0, 0, 1440, 870);
+      aspect-ratio: auto;
+    }
+
+    &-title {
+      font-size: u(154);
+      position: static;
+    }
+
+    &-line {
+      line-height: 1;
+      position: absolute;
+      white-space: nowrap;
+
+      // « Une île à vivre » passe devant la branche de pin.
+      &--1 {
+        left: u(309);
+        top: u(168);
+        z-index: 4;
+      }
+
+      &--2 {
+        left: u(313);
+        top: u(546);
+      }
+    }
+
+    // Branche calée sur la maquette : pomme de pin au-dessus du « î »,
+    // grappes d'aiguilles qui retombent sur la gauche du bandeau.
+    &-pin {
+      @include place(-157, 31, 1162, 387);
+      right: auto;
+      rotate: -12.2deg;
+    }
+
+    // Même branche, floue, au premier plan en bas à gauche.
+    &-pinFlou {
+      @include place(-120, 650, 1000, 333);
+      display: block;
+      filter: blur(u(12));
+      pointer-events: none;
+      rotate: -4deg;
+      z-index: 3;
+    }
+
+    &-cta {
+      @include place(1181, 720);
+    }
+  }
+}
+
+.ScrollHint {
+  @include staged {
+    @include place(79, 703, 23, 46);
+    display: block;
+  }
+}
+
+.Ile {
+  @include staged {
+    &-aerien {
+      @include place(639, 151, 733, 393);
+    }
+
+    &-sel {
+      @include place(327, 456, 453, 236);
+      padding: u(9);
+    }
+
+    &-title {
+      @include place(72, 167);
+      font-size: u(87);
+      white-space: nowrap;
+    }
+
+    &-text {
+      @include place(1001, 585, 364);
+      font-size: u(18);
+      line-height: 1.2;
+      text-align: right;
+    }
+  }
+}
+
+.Mimosa {
+  @include staged {
+    &-photo {
+      @include place(0, 175, 991, 518);
+    }
+
+    &-brancheFloue {
+      @include place(-272, 523, 1774, 887);
+      display: block;
+      filter: blur(u(15.3));
+      pointer-events: none;
+      rotate: 15deg;
+    }
+
+    &-branche {
+      @include place(-416, -82, 1774, 887);
+      right: auto;
+    }
+
+    &-kicker {
+      @include place(896, 262);
+    }
+
+    &-title {
+      position: static;
+    }
+
+    &-line {
+      line-height: u(76.3);
+      position: absolute;
+      white-space: nowrap;
+
+      &--1 {
+        font-size: u(74.8);
+        left: u(896);
+        top: u(309);
+      }
+
+      &--2 {
+        font-size: u(47.4);
+        left: u(1025.6);
+        padding-left: 0;
+        top: u(374);
+      }
+
+      &--3 {
+        font-size: u(74.8);
+        left: u(1072);
+        padding-left: 0;
+        top: u(424);
+      }
+    }
+
+    &-text {
+      @include place(896, 530, 380);
+    }
+
+    &-cta {
+      @include place(896, 640);
+    }
+  }
+}
+
+.Printemps {
+  @include staged {
+    &-champ {
+      @include place(0, 120, 860, 206);
+    }
+
+    &-recolte {
+      @include place(930, 110, 400, 568);
+    }
+
+    &-title {
+      @include place(96, 286);
+      font-size: u(116);
+      line-height: 0.95;
+      white-space: nowrap;
+    }
+
+    &-text {
+      @include place(100, 535, 330);
+    }
+
+    &-cta {
+      @include place(100, 650);
+    }
+  }
+}
+
+.Ete {
+  @include staged {
+    &-mer {
+      @include place(0, 470, 820, 293);
+    }
+
+    &-cabanes {
+      @include place(860, 100, 300, 537);
+    }
+
+    &-kicker {
+      @include place(380, 150);
+    }
+
+    &-title {
+      @include place(300, 215);
+      font-size: u(96);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    &-cta {
+      @include place(1200, 600);
+    }
+  }
+}
