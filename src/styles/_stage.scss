@@ -713,10 +713,13 @@
 
     // Maquette ramenée au canevas (× 0,861, + 30) : encre de « L » à 106,
     // lignes de base à 426 et 524 (corps 122, interligne 98).
+    // Même ombre que le titre des mimosas (maquette 3581-876 : 0 0 60
+    // #535e4c), doublée d'une plus serrée pour approcher le rendu Figma.
     &-title {
       @include place(100.7, 337.2);
       font-size: u(122);
       line-height: u(98);
+      text-shadow: 0 0 u(52) #535e4c, 0 0 u(16) rgb(83 94 76 / 55%);
       white-space: nowrap;
     }
 
