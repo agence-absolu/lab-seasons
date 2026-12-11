@@ -263,95 +263,86 @@ $open: 0.9s;
   }
 
   // Grand écran : cartes en arche alignées sur le pied de leur photo (367),
-  // deux hauteurs en alternance (259 et 266) ; la carte active (261 × 405)
-  // part du haut de la rangée.
+  // deux hauteurs en alternance (259 et 266) ; la carte ouverte (261 × 405)
+  // part du haut de la rangée. Tout se déduit de deux variables, que le
+  // script anime en continu (effet dock) : --o, ouverture de 0 à 1, et --w,
+  // largeur en unités de maquette. Sans script : la carte active ouverte.
   @media #{$desktop} {
+    --h0: #{c(259)};
+    --o: 0;
+    --pad: #{c(108)};
+    --w: #{$month};
     flex: none;
-    transition: width $open $ease;
-    width: c($month);
+    transition: none;
+    width: c(var(--w));
+
+    &--arch {
+      --h0: #{c(266)};
+      --pad: #{c(101)};
+    }
 
     &.is-active {
+      --o: 1;
+      --w: 261;
       flex: none;
-      width: c(261);
     }
 
     &-card {
-      padding-top: c(108);
-      transition: padding-top $open $ease;
-    }
-
-    &--arch &-card {
-      padding-top: c(101);
-    }
-
-    &.is-active &-card {
-      padding-top: 0;
+      padding-top: calc(var(--pad) * (1 - var(--o)));
     }
 
     &-window {
       border-radius: 999px 999px 0 0;
-      height: c(259);
+      height: calc(var(--h0) + (#{c(405)} - var(--h0)) * var(--o));
+      transition: none;
 
       // Photo à la taille de la carte ouverte, calée sur le haut de la
-      // carte (elle compense le retrait de la fenêtre, animé au même rythme)
-      // et centrée : la fenêtre s'ouvre sur elle sans la recadrer à chaque
-      // instant (le cover la faisait grossir et glisser à l'ouverture). Seul
-      // reste le recentrage horizontal, de la moitié de l'élargissement.
+      // carte (elle compense le retrait de la fenêtre) et centrée : la
+      // fenêtre s'ouvre sur elle sans la recadrer à chaque instant.
       img {
         height: c(405);
         left: 50%;
         max-width: none;
         position: absolute;
-        top: c(-108);
-        transition: top $open $ease;
+        top: calc(var(--pad) * (var(--o) - 1));
         translate: -50% 0;
         width: c(261);
       }
 
+      // Le « + » n'apparaît que sur la carte sous le curseur (ouverte à plus
+      // de 95 %) : entre deux cartes, aucune ne l'affiche.
       &::after {
         bottom: c(26);
         height: c(54);
+        opacity: clamp(0, (var(--o) - 0.95) * 20, 1);
+        transform: translate(-50%, 0);
+        transition: none;
         width: c(54);
       }
     }
 
-    &--arch &-window {
-      height: c(266);
-
-      img {
-        top: c(-101);
-      }
-    }
-
-    &.is-active &-window {
-      height: c(405);
-
-      img {
-        top: 0;
-      }
-    }
-
     &-label {
-      font-size: c(15);
+      font-size: calc(#{c(15)} + #{c(2)} * var(--o));
       line-height: normal;
-      margin-top: c(15);
-      transition: font-size $open $ease, margin-top $open $ease;
+      margin-top: calc(#{c(15)} - #{c(2)} * var(--o));
 
       &::after {
-        margin-top: c(12);
-        transition: margin-top $open $ease, width $open $ease;
-        width: c(20);
+        margin-top: calc(#{c(12)} + #{c(5)} * var(--o));
+        width: calc(#{c(20)} + #{c(8)} * var(--o));
+      }
+    }
+
+    // Les règles d'état du petit écran ne s'appliquent pas ici.
+    &.is-active &-window {
+      height: calc(var(--h0) + (#{c(405)} - var(--h0)) * var(--o));
+
+      &::after {
+        opacity: clamp(0, (var(--o) - 0.95) * 20, 1);
       }
     }
 
     &.is-active &-label {
-      font-size: c(17);
-      margin-top: c(13);
-
-      &::after {
-        margin-top: c(17);
-        width: c(28);
-      }
+      font-size: calc(#{c(15)} + #{c(2)} * var(--o));
     }
   }
 }
