@@ -44,7 +44,7 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
   gsap.set(backdrop, { backgroundColor: colors[0].bg });
   gsap.set(header, { color: colors[0].ink });
 
-  // La frise des mois n'apparaît qu'à partir du deuxième chapitre.
+  // La frise des mois n'apparaît qu'à partir du troisième chapitre (mimosa).
   const nav = stage.querySelector('[data-timeline]');
   gsap.set(nav, { autoAlpha: 0, yPercent: 100 });
   gsap.set(scenes.slice(1), { autoAlpha: 0 });
@@ -107,7 +107,7 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
     // La deuxième section entre avant la fin de la sortie de l'ouverture.
     const at = from === 0 ? closeAt + CLOSE * HERO_OVERLAP : tl.duration();
 
-    if (from === 0) {
+    if (from === 1) {
       tl.fromTo(nav, { autoAlpha: 0, yPercent: 100 }, {
         autoAlpha: 1,
         duration: MOVE * 0.5,
