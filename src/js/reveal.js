@@ -103,14 +103,16 @@ export function revealOnScroll(root) {
  */
 export function revealCalendar(section) {
   const trigger = { start: 'top 70%', trigger: section };
+  // Fenêtres des mois ouvertes à l'iris comme celles des chapitres, en
+  // cascade ; masque retiré ensuite (son rayon, en pixels, ne suivrait pas
+  // l'élargissement de la carte choisie).
+  const windows = [...section.querySelectorAll('.Month-window')];
+  const windowsIn = gsap.timeline();
+  windows.forEach((win, i) => windowsIn.add(windowOpen(win, 'inset').timeScale(1 / 1.2), i * 0.06));
+  windowsIn.set(windows, { clearProps: 'clipPath' });
   gsap.timeline({ scrollTrigger: trigger })
     .add(titleIn(section.querySelector('[data-title]')), 0)
     .from(section.querySelector('.Calendar-text'), { duration: 1, ease: 'expo.out', opacity: 0, x: 40 }, 0.3)
-    .fromTo(
-      section.querySelectorAll('.Month-window'),
-      { clipPath: 'inset(100% 0% 0% 0%)' },
-      { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'expo.inOut', stagger: 0.06 },
-      0.2,
-    )
+    .add(windowsIn, 0.2)
     .from(section.querySelectorAll('.Month-label'), { duration: 0.8, opacity: 0, stagger: 0.06, y: 12 }, 0.6);
 }

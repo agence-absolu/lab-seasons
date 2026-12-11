@@ -98,11 +98,11 @@ function charsIn(el, variant, aria = 'auto') {
  * - inset-x : volets qui s'écartent à l'horizontale (bandeaux).
  * La photo reste immobile : seul le masque s'anime.
  */
-function windowMask(figure, p, fromCorner = false) {
+function windowMask(figure, p, fromCorner = false, arch = false) {
   // Depuis le coin bas gauche : seuls les bords haut et droit bougent.
   const k = fromCorner ? 1 - p / 100 : 1 - (2 * p) / 100; // part ouverte
   const box = fromCorner ? `${p}% ${p}% 0% 0%` : `${p}%`;
-  if (figure.classList.contains('Window--arch')) {
+  if (arch) {
     // Rayon = moitié de la largeur ouverte : demi-cercle au sommet.
     const r = (figure.offsetWidth * k) / 2;
     return `inset(${box} round ${r}px ${r}px 0 0)`;
@@ -127,8 +127,12 @@ export function windowOpen(figure, mode = figure.dataset.window) {
 
   // corner : la fenêtre grandit depuis son coin bas gauche.
   const fromCorner = mode === 'corner';
+  // Arche : classe Window--arch, ou arrondi CSS en demi-cercle (mois du
+  // calendrier).
+  const arch = figure.classList.contains('Window--arch')
+    || parseFloat(getComputedStyle(figure).borderTopLeftRadius) >= figure.offsetWidth / 2;
   const state = { p: fromCorner ? 100 : 50 };
-  const render = () => { figure.style.clipPath = windowMask(figure, state.p, fromCorner); };
+  const render = () => { figure.style.clipPath = windowMask(figure, state.p, fromCorner, arch); };
   render();
   return gsap.timeline().to(state, { duration: 1, ease: 'power3.inOut', onUpdate: render, p: 0 }, 0);
 }

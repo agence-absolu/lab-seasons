@@ -173,39 +173,39 @@
 
       <!-- 06 · Et vous, quand viendrez-vous ? -->
       <section class="Calendar" id="calendrier" aria-labelledby="titre-calendrier" tabindex="-1">
-        <div class="Calendar-head">
-          <span class="Logo Logo--stacked" aria-hidden="true">
-            <span class="Logo-embleme"></span>
-            <span class="Logo-ile"></span>
-            <span class="Logo-nom"></span>
-          </span>
-          <h2 class="Title Calendar-title" id="titre-calendrier" data-title="fold">Et vous,<br />quand viendrez-vous&nbsp;?</h2>
-          <p class="Calendar-text">Douze mois, autant d’occasions de vivre Noirmoutier autrement. À chaque saison, l’île révèle une nouvelle facette.</p>
-          <div class="Calendar-arrows">
-            <button class="RoundButton" type="button" data-months-prev aria-label="Mois précédent"><span aria-hidden="true">&lsaquo;</span></button>
-            <button class="RoundButton" type="button" data-months-next aria-label="Mois suivant"><span aria-hidden="true">&rsaquo;</span></button>
+        <div class="Calendar-canvas">
+          <div class="Calendar-head">
+            <h2 class="Title Calendar-title" id="titre-calendrier" data-title="fold">
+              <span class="Calendar-line Calendar-line--1">Et vous,</span>
+              <span class="Calendar-line Calendar-line--2">quand viendrez-vous&nbsp;?</span>
+            </h2>
+            <p class="Calendar-text">Douze mois, autant d’occasions<br />de vivre Noirmoutier autrement.<br />À chaque saison, l’île révèle<br />une nouvelle facette.</p>
+            <div class="Calendar-arrows">
+              <button class="RoundButton" type="button" data-months-prev aria-label="Mois précédent"><svg width="50" height="50" viewBox="0 0 50 50" fill="none" aria-hidden="true"><path d="M30 17L17 25L30 33" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+              <button class="RoundButton" type="button" data-months-next aria-label="Mois suivant"><svg width="50" height="50" viewBox="0 0 50 50" fill="none" aria-hidden="true"><path d="M20 17L33 25L20 33" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+            </div>
           </div>
+
+          <ul class="Months" data-months>
+            <li class="Month"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/01.jpg" width="800" height="1237" alt="" loading="lazy" /></span><span class="Month-label">Jan<span class="visually-hidden">vier</span></span></button></li>
+            <li class="Month Month--arch"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/02.jpg" width="800" height="1237" alt="" loading="lazy" /></span><span class="Month-label">Fév<span class="visually-hidden">rier</span></span></button></li>
+            <li class="Month Month--arch"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/03.jpg" width="522" height="810" alt="" loading="lazy" /></span><span class="Month-label">Mars</span></button></li>
+            <li class="Month"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/04.jpg" width="800" height="1237" alt="" loading="lazy" /></span><span class="Month-label">Avr<span class="visually-hidden">il</span></span></button></li>
+            <li class="Month Month--arch"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/05.jpg" width="800" height="1237" alt="" loading="lazy" /></span><span class="Month-label">Mai</span></button></li>
+            <li class="Month"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/06.jpg" width="800" height="1237" alt="" loading="lazy" /></span><span class="Month-label">Juin</span></button></li>
+            <li class="Month Month--arch"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/07.jpg" width="800" height="1237" alt="" loading="lazy" /></span><span class="Month-label">Juil<span class="visually-hidden">let</span></span></button></li>
+            <li class="Month"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/08.jpg" width="800" height="1237" alt="" loading="lazy" /></span><span class="Month-label">Août</span></button></li>
+            <li class="Month Month--arch"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/09.jpg" width="800" height="1237" alt="" loading="lazy" /></span><span class="Month-label">Sept<span class="visually-hidden">embre</span></span></button></li>
+            <li class="Month"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/10.jpg" width="800" height="1237" alt="" loading="lazy" /></span><span class="Month-label">Oct<span class="visually-hidden">obre</span></span></button></li>
+            <li class="Month Month--arch"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/11.jpg" width="800" height="1237" alt="" loading="lazy" /></span><span class="Month-label">Nov<span class="visually-hidden">embre</span></span></button></li>
+            <li class="Month"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/12.jpg" width="800" height="1237" alt="" loading="lazy" /></span><span class="Month-label">Déc<span class="visually-hidden">embre</span></span></button></li>
+          </ul>
+
+          <a class="LinkCircle LinkCircle--chevron LinkCircle--slide Calendar-cta">
+            <span>Explorer<br />le calendrier</span>
+            <span class="LinkCircle-icon" aria-hidden="true"></span>
+          </a>
         </div>
-
-        <ul class="Months" data-months>
-          <li class="Month"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/01.jpg" width="117" height="265" alt="" loading="lazy" /></span><span class="Month-label">Jan<span class="visually-hidden">vier</span></span></button></li>
-          <li class="Month Month--arch"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/02.jpg" width="118" height="220" alt="" loading="lazy" /></span><span class="Month-label">Fév<span class="visually-hidden">rier</span></span></button></li>
-          <li class="Month Month--arch"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/03.jpg" width="266" height="226" alt="" loading="lazy" /></span><span class="Month-label">Mars</span></button></li>
-          <li class="Month"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/04.jpg" width="115" height="265" alt="" loading="lazy" /></span><span class="Month-label">Avr<span class="visually-hidden">il</span></span></button></li>
-          <li class="Month Month--arch"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/05.jpg" width="115" height="220" alt="" loading="lazy" /></span><span class="Month-label">Mai</span></button></li>
-          <li class="Month"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/06.jpg" width="117" height="265" alt="" loading="lazy" /></span><span class="Month-label">Jun<span class="visually-hidden">i</span></span></button></li>
-          <li class="Month Month--arch"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/07.jpg" width="117" height="220" alt="" loading="lazy" /></span><span class="Month-label">Jul<span class="visually-hidden">let</span></span></button></li>
-          <li class="Month"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/08.jpg" width="117" height="265" alt="" loading="lazy" /></span><span class="Month-label">Aoû<span class="visually-hidden">t</span></span></button></li>
-          <li class="Month Month--arch"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/09.jpg" width="117" height="220" alt="" loading="lazy" /></span><span class="Month-label">Sep<span class="visually-hidden">tembre</span></span></button></li>
-          <li class="Month"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/10.jpg" width="120" height="265" alt="" loading="lazy" /></span><span class="Month-label">Oct<span class="visually-hidden">obre</span></span></button></li>
-          <li class="Month Month--arch"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/11.jpg" width="123" height="220" alt="" loading="lazy" /></span><span class="Month-label">Nov<span class="visually-hidden">embre</span></span></button></li>
-          <li class="Month"><button class="Month-card" type="button" aria-pressed="false"><span class="Month-window"><img src="/src/assets/img/mois/12.jpg" width="123" height="265" alt="" loading="lazy" /></span><span class="Month-label">Déc<span class="visually-hidden">embre</span></span></button></li>
-        </ul>
-
-        <a class="LinkCircle LinkCircle--chevron LinkCircle--slide Calendar-cta">
-          <span>Explorer<br />le calendrier</span>
-          <span class="LinkCircle-icon" aria-hidden="true"></span>
-        </a>
       </section>
     </main>
   </body>
