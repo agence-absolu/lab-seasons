@@ -13,7 +13,10 @@ $desktop: '(min-width: 1024px)';
 // Petites cartes : la largeur restante, partagée entre les onze autres mois
 // (1638 − 261 pour la carte active − 11 espaces de 9).
 $month: 116.18;
-$ease: cubic-bezier(0.65, 0, 0.35, 1);
+// Ouverture d'une carte : départ souple, longue arrivée en douceur
+// (l'ease-in-out symétrique d'avant freinait trop sec sur la fin).
+$ease: cubic-bezier(0.45, 0, 0.1, 1);
+$open: 0.9s;
 
 // « Et vous, quand viendrez-vous ? » : frise des douze mois en fenêtres.
 .Calendar {
@@ -181,7 +184,7 @@ $ease: cubic-bezier(0.65, 0, 0.35, 1);
 .Month {
   flex: 1 0 96px;
   scroll-snap-align: center;
-  transition: flex-grow 0.7s $ease, flex-basis 0.7s $ease;
+  transition: flex-grow $open $ease, flex-basis $open $ease;
 
   &.is-active {
     flex: 2.3 0 220px;
@@ -198,7 +201,7 @@ $ease: cubic-bezier(0.65, 0, 0.35, 1);
     height: 216px;
     overflow: hidden;
     position: relative;
-    transition: height 0.7s $ease;
+    transition: height $open $ease;
 
     img {
       height: 100%;
@@ -254,7 +257,7 @@ $ease: cubic-bezier(0.65, 0, 0.35, 1);
   // La carte qui s'ouvre perd son zoom de survol au même rythme qu'elle
   // s'élargit : plus lent, il prolongeait le mouvement (image tremblante).
   &.is-active &-window img {
-    transition: transform 0.7s $ease;
+    transition: transform $open $ease;
   }
 
   &.is-active &-window {
@@ -275,7 +278,7 @@ $ease: cubic-bezier(0.65, 0, 0.35, 1);
   // part du haut de la rangée.
   @media #{$desktop} {
     flex: none;
-    transition: width 0.7s $ease;
+    transition: width $open $ease;
     width: c($month);
 
     &.is-active {
@@ -285,7 +288,7 @@ $ease: cubic-bezier(0.65, 0, 0.35, 1);
 
     &-card {
       padding-top: c(108);
-      transition: padding-top 0.7s $ease;
+      transition: padding-top $open $ease;
     }
 
     &--arch &-card {
@@ -319,11 +322,11 @@ $ease: cubic-bezier(0.65, 0, 0.35, 1);
       font-size: c(15);
       line-height: normal;
       margin-top: c(15);
-      transition: font-size 0.7s $ease, margin-top 0.7s $ease;
+      transition: font-size $open $ease, margin-top $open $ease;
 
       &::after {
         margin-top: c(12);
-        transition: margin-top 0.7s $ease, width 0.7s $ease;
+        transition: margin-top $open $ease, width $open $ease;
         width: c(20);
       }
     }
