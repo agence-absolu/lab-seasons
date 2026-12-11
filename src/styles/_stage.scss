@@ -634,7 +634,10 @@
 
     &-title {
       position: static;
-      text-shadow: 0 0 u(52) #535e4c;
+      // Ombre de la maquette (0 0 60 #535e4c) : Figma la rend plus dense
+      // que le navigateur, d'où une seconde ombre, plus serrée et légère,
+      // qui assombrit un peu le mimosa au ras des lettres.
+      text-shadow: 0 0 u(52) #535e4c, 0 0 u(16) rgb(83 94 76 / 55%);
     }
 
     // Titre réduit (≈ 85 % de la maquette) et ancré au haut de la fenêtre,
