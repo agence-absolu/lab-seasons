@@ -195,6 +195,11 @@
   text-decoration: none;
   text-transform: uppercase;
 
+  // Avant les variantes, qui fixent leur propre taille en mode scène.
+  @include staged {
+    font-size: u(12);
+  }
+
   &-icon {
     border: 1px solid currentColor;
     border-radius: 50%;
@@ -279,8 +284,19 @@
     }
   }
 
-  @include staged {
-    font-size: u(12);
+  // Variante sobre (ouverture) : au survol, seul le chevron glisse vers la
+  // droite dans le cercle, sans s'épaissir.
+  &--slide {
+    .LinkCircle-icon::after {
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    &:hover .LinkCircle-icon::after,
+    &:focus-visible .LinkCircle-icon::after {
+      animation: none;
+      border-width: 1px;
+      transform: translateX(0.5rem) rotate(45deg);
+    }
   }
 }
 
@@ -340,12 +356,4 @@
   &--corner {
     border-top-right-radius: 9999px;
   }
-}
-
-.ScrollHint {
-  background: currentColor;
-  display: block;
-  height: 46px;
-  mask: url('../assets/svg/scroll.svg') center / 100% 100% no-repeat;
-  width: 23px;
 }

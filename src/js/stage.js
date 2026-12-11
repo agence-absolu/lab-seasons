@@ -96,7 +96,7 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
     .fromTo(hero.querySelector('[data-hero-line="2"]'), { yPercent: 0 }, {
       duration: CLOSE, ease: 'power2.in', immediateRender: false, yPercent: 260,
     }, closeAt)
-    .fromTo(hero.querySelectorAll('.ScrollHint, .Hero-cta'), { autoAlpha: 1 }, {
+    .fromTo(hero.querySelector('.Hero-cta'), { autoAlpha: 1 }, {
       autoAlpha: 0, duration: CLOSE * 0.5, immediateRender: false,
     }, closeAt);
 

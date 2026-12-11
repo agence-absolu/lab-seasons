@@ -52,14 +52,10 @@ export function heroIntro(hero, { staged }) {
       scale: 1,
       xPercent: 0,
       yPercent: 0,
-    }, 0)
-    .from(hero.querySelectorAll('.ScrollHint, .Hero-cta'), {
-      duration: 1,
-      ease: 'expo.out',
-      opacity: 0,
-      stagger: 0.15,
-      y: 20,
-    }, 1.6);
+    }, 0);
+
+  // Le lien « Découvrir les saisons » entre avec le titre (cf. heroTitle).
+  gsap.set(hero.querySelector('.Hero-cta'), { autoAlpha: 0 });
 
   img.decode().catch(() => {}).then(() => tl.play());
   return tl;
@@ -67,7 +63,14 @@ export function heroIntro(hero, { staged }) {
 
 /** Titre d'ouverture : à jouer une fois les polices chargées (découpage). */
 export function heroTitle(hero) {
-  return titleIn(hero.querySelector('h1'), 'rise').timeScale(0.8);
+  const title = titleIn(hero.querySelector('h1'), 'rise');
+  // Le lien prend la suite de « toute l'année », comme une lettre de plus :
+  // il monte juste après la dernière (chaque lettre dure 1 s).
+  const tl = gsap.timeline().add(title, 0);
+  tl.fromTo(hero.querySelector('.Hero-cta'), { autoAlpha: 0, y: 20 }, {
+    autoAlpha: 1, duration: 1, ease: 'expo.out', y: 0,
+  }, Math.max(0, title.duration() - 1) + 0.05);
+  return tl.timeScale(0.8);
 }
 
 /**

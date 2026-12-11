@@ -83,10 +83,6 @@
   }
 }
 
-.ScrollHint {
-  display: none;
-}
-
 .Ile {
   &-dune {
     aspect-ratio: 772 / 388;
@@ -341,16 +337,16 @@
       z-index: 3;
     }
 
+    // Dernière ligne du lien sur la ligne de base de « toute l'année » :
+    // celle-ci tombe à 576 + 0,83 × 134 = 687,2 ; dans le lien (deux lignes
+    // de 15,5 × 1,2 en Gotham, plus hautes que le cercle de 34), la ligne de
+    // base de la seconde est à 18,6 + 15 = 33,6 de son haut.
+    // Bord droit calé sur celui du bandeau photo (inset de 3,75 %, soit 54).
     &-cta {
-      @include place(1181, 750);
+      @include place(0, 653.6);
+      left: auto;
+      right: u(54);
     }
-  }
-}
-
-.ScrollHint {
-  @include staged {
-    @include place(79, 733, 23, 46);
-    display: block;
   }
 }
 
