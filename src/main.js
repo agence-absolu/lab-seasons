@@ -84,9 +84,10 @@ gsap.matchMedia().add({ motion: MOTION, staged: STAGED }, (context) => {
   let reverted = false;
   fontsReady.then(() => context.add(() => {
     if (reverted) return;
-    // Le titre entre pendant la mise en place du bandeau, au plus tôt à 1 s.
-    const title = heroTitle(hero);
-    if (intro.progress() < 1) intro.add(title, Math.max(intro.time() + 0.05, 1));
+    // Le titre entre pendant la mise en place du bandeau, au plus tôt à 1 s
+    // (1,4 s en mode scène : il sort du bandeau, qui doit être presque formé).
+    const title = heroTitle(hero, { staged });
+    if (intro.progress() < 1) intro.add(title, Math.max(intro.time() + 0.05, staged ? 1.4 : 1));
 
     cleanup = staged
       ? createStage(stage, { lenis, onCalendarMonth: showCalendarMonth })

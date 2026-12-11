@@ -1,4 +1,5 @@
 import { gsap } from 'gsap';
+import { SplitText } from 'gsap/SplitText';
 import { highlight, sailBoat, titleIn, windowOpen } from './effects.js';
 import { HERO_BAND } from './stage.js';
 
@@ -68,15 +69,55 @@ export function heroIntro(hero, { staged }) {
 }
 
 /** Titre d'ouverture : à jouer une fois les polices chargées (découpage). */
-export function heroTitle(hero) {
-  const title = titleIn(hero.querySelector('h1'), 'rise');
+export function heroTitle(hero, { staged }) {
+  const h1 = hero.querySelector('h1');
+  const title = staged ? heroTitleFromBand(h1) : titleIn(h1, 'rise');
+  // Le titre reste masqué jusqu'à son départ : placé plus loin dans l'intro,
+  // ses lettres s'affichaient d'abord à leur place finale, puis replongeaient
+  // sous leur masque pour remonter (l'animation semblait jouée deux fois).
+  gsap.set(h1, { visibility: 'hidden' });
   // Le lien prend la suite de « toute l'année », comme une lettre de plus :
   // il monte juste après la dernière (chaque lettre dure 1 s).
-  const tl = gsap.timeline().add(title, 0);
+  const tl = gsap.timeline().set(h1, { visibility: 'visible' }, 0).add(title, 0);
   tl.fromTo(hero.querySelector('.Hero-cta'), { autoAlpha: 0, y: 20 }, {
     autoAlpha: 1, duration: 1, ease: 'expo.out', y: 0,
   }, Math.max(0, title.duration() - 1) + 0.05);
   return tl.timeScale(0.8);
+}
+
+// Découpage de chaque ligne pendant son entrée (corps 134, interligne 1).
+// Première ligne : au bord haut du bandeau (HERO_BAND : 35,4 % de 870, soit
+// 0,18 em au-dessus de son pied, en haut à 198). Seconde : à son propre pied,
+// elle monte par le bas (sortie du bandeau vers le bas, le haut de ses
+// lettres, qui mord sur la photo, apparaissait d'un coup). Le reste du
+// découpage (-1 em) laisse passer les accents.
+const BAND_CLIPS = ['inset(-1em -1em 0.18em -1em)', 'inset(-1em -1em 0em -1em)'];
+const NO_CLIP = 'inset(-1em -1em -1em -1em)';
+
+/**
+ * Mode scène : la première ligne sort de derrière la photo, vers le haut ; la
+ * seconde monte depuis son pied. Découpage effacé une fois les lettres
+ * arrivées : la première ligne passe devant la photo, comme dans la maquette.
+ */
+function heroTitleFromBand(h1) {
+  h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim());
+  const lines = [...h1.querySelectorAll('[data-hero-line]')];
+  const tl = gsap.timeline();
+  lines.forEach((line, i) => {
+    const { chars } = SplitText.create(line, { aria: 'hidden', type: 'words,chars' });
+    tl.fromTo(line, { clipPath: BAND_CLIPS[i] }, { clipPath: BAND_CLIPS[i], duration: 0 }, 0)
+      .from(chars, {
+        duration: 1.2,
+        ease: 'expo.out',
+        stagger: 0.03,
+        yPercent: 110,
+      }, i * 0.18);
+  });
+  return tl.fromTo(lines, { clipPath: (i) => BAND_CLIPS[i] }, {
+    clipPath: NO_CLIP,
+    duration: 0.5,
+    ease: 'power2.out',
+  }, '-=0.4');
 }
 
 /**
