@@ -42,10 +42,10 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
   const backdrop = stage.querySelector('.Stage-backdrop');
   const header = stage.querySelector('.Header');
   gsap.set(backdrop, { backgroundColor: colors[0].bg });
-  gsap.set(header, { color: colors[0].ink });
-
-  // La frise des mois n'apparaît qu'à partir du troisième chapitre (mimosa).
+  // La frise des mois n'apparaît qu'à partir du troisième chapitre (mimosa) ;
+  // elle prend, comme l'en-tête, l'encre du chapitre affiché.
   const nav = stage.querySelector('[data-timeline]');
+  gsap.set([header, nav], { color: colors[0].ink });
   gsap.set(nav, { autoAlpha: 0, yPercent: 100 });
   gsap.set(scenes.slice(1), { autoAlpha: 0 });
   // La deuxième section n'est masquée que par visibility (opacité laissée à
@@ -141,7 +141,7 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
       duration: MOVE * 0.6,
       immediateRender: false,
     }, at + MOVE * 0.2)
-      .fromTo(header, { color: colors[from].ink }, {
+      .fromTo([header, nav], { color: colors[from].ink }, {
         color: colors[to].ink,
         duration: MOVE * 0.6,
         immediateRender: false,
