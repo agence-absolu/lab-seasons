@@ -4,8 +4,8 @@
 .Scene {
   &--hero { --scene-bg: #acbcc8; --scene-ink: #{$dark}; }
   &--ile { --scene-bg: #fbf9f7; --scene-ink: #{$dark}; }
-  &--mimosa { --scene-bg: #8c9f80; --scene-ink: #{$dark}; }
-  &--printemps { --scene-bg: #3b2c21; --scene-ink: #f4ecdf; }
+  &--mimosa { --scene-bg: #8c9f80; --scene-header: #ffffff; --scene-ink: #{$dark}; }
+  &--printemps { --scene-bg: #3b2c21; --scene-header: #{$dark}; --scene-ink: #f4ecdf; }
   &--ete { --scene-bg: #b3cde0; --scene-ink: #1c2530; }
 }
 

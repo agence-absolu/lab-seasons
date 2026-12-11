@@ -32,6 +32,9 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
     return {
       bg: style.getPropertyValue('--scene-bg').trim(),
       ink: style.getPropertyValue('--scene-ink').trim(),
+      // Logo et menu : encre propre au chapitre si précisée (printemps : texte
+      // crème sur la terre, mais logo noir sur le ciel).
+      header: (style.getPropertyValue('--scene-header') || style.getPropertyValue('--scene-ink')).trim(),
     };
   });
   const layers = (scene) => scene.querySelectorAll('[data-depth]');
@@ -45,7 +48,8 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
   // La frise des mois n'apparaît qu'à partir du troisième chapitre (mimosa) ;
   // elle prend, comme l'en-tête, l'encre du chapitre affiché.
   const nav = stage.querySelector('[data-timeline]');
-  gsap.set([header, nav], { color: colors[0].ink });
+  gsap.set(header, { color: colors[0].header });
+  gsap.set(nav, { color: colors[0].ink });
   gsap.set(nav, { autoAlpha: 0, yPercent: 100 });
   gsap.set(scenes.slice(1), { autoAlpha: 0 });
   // La deuxième section n'est masquée que par visibility (opacité laissée à
@@ -141,7 +145,12 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
       duration: MOVE * 0.6,
       immediateRender: false,
     }, at + MOVE * 0.2)
-      .fromTo([header, nav], { color: colors[from].ink }, {
+      .fromTo(header, { color: colors[from].header }, {
+        color: colors[to].header,
+        duration: MOVE * 0.6,
+        immediateRender: false,
+      }, at + MOVE * 0.2)
+      .fromTo(nav, { color: colors[from].ink }, {
         color: colors[to].ink,
         duration: MOVE * 0.6,
         immediateRender: false,
