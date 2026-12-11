@@ -188,7 +188,9 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
       // l'iris pendant l'arrivée, puis le titre. Une fenêtre qui s'ouvre
       // depuis son coin (vidéo du mimosa) ne glisse pas : elle est déjà calée
       // en bas à gauche, seul son masque s'anime.
-      const sliding = [...layers(scene)].filter((el) => el.dataset.window !== 'corner');
+      // Les calques qui entrent par un bord (data-enter : oyats de l'été)
+      // restent hors champ pendant la transition et arrivent ensuite.
+      const sliding = [...layers(scene)].filter((el) => el.dataset.window !== 'corner' && !el.dataset.enter);
       tl.fromTo(sliding, { x: (i, el) => vw() * depth(el) }, {
         duration: MOVE,
         ease: 'power2.inOut',
@@ -198,6 +200,16 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
       scene.querySelectorAll('[data-window]').forEach((figure, i) => {
         tl.add(windowOpen(figure).timeScale(1 / (MOVE * 0.6)), at + MOVE * (0.3 + i * 0.12));
       });
+      const entering = scene.querySelectorAll('[data-enter]');
+      const offside = (i, el) => (el.dataset.enter === 'left' ? -100 : 100);
+      gsap.set(entering, { xPercent: offside });
+      tl.fromTo(entering, { xPercent: offside }, {
+        duration: MOVE * 0.6,
+        ease: 'power2.out',
+        immediateRender: false,
+        stagger: MOVE * 0.1,
+        xPercent: 0,
+      }, at + MOVE * 0.8);
       scene.querySelectorAll('[data-title]').forEach((title) => {
         tl.add(titleIn(title).timeScale(1 / (MOVE * 0.5)), at + MOVE * 0.5);
       });
