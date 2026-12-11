@@ -206,7 +206,6 @@ $open: 0.9s;
     img {
       height: 100%;
       object-fit: cover;
-      transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
       width: 100%;
     }
 
@@ -248,18 +247,8 @@ $open: 0.9s;
   }
 
   // Photos au format de la carte ouverte : la petite carte en montre le
-  // centre, la carte ouverte la photo entière. Pas de zoom au survol de la
-  // carte ouverte, qui doit rester lisible.
-  &:not(.is-active) &-card:hover &-window img {
-    transform: scale(1.06);
-  }
-
-  // La carte qui s'ouvre perd son zoom de survol au même rythme qu'elle
-  // s'élargit : plus lent, il prolongeait le mouvement (image tremblante).
-  &.is-active &-window img {
-    transition: transform $open $ease;
-  }
-
+  // centre, la carte ouverte la photo entière. Pas de zoom au survol : le
+  // survol ouvre la carte, un zoom s'y ajoutait en une seconde animation.
   &.is-active &-window {
     height: 340px;
 
@@ -303,6 +292,22 @@ $open: 0.9s;
       border-radius: 999px 999px 0 0;
       height: c(259);
 
+      // Photo à la taille de la carte ouverte, calée sur le haut de la
+      // carte (elle compense le retrait de la fenêtre, animé au même rythme)
+      // et centrée : la fenêtre s'ouvre sur elle sans la recadrer à chaque
+      // instant (le cover la faisait grossir et glisser à l'ouverture). Seul
+      // reste le recentrage horizontal, de la moitié de l'élargissement.
+      img {
+        height: c(405);
+        left: 50%;
+        max-width: none;
+        position: absolute;
+        top: c(-108);
+        transition: top $open $ease;
+        translate: -50% 0;
+        width: c(261);
+      }
+
       &::after {
         bottom: c(26);
         height: c(54);
@@ -312,10 +317,18 @@ $open: 0.9s;
 
     &--arch &-window {
       height: c(266);
+
+      img {
+        top: c(-101);
+      }
     }
 
     &.is-active &-window {
       height: c(405);
+
+      img {
+        top: 0;
+      }
     }
 
     &-label {
