@@ -480,9 +480,12 @@
       top: auto;
     }
 
+    // Descendue de 2,5rem par rapport à la maquette : sa base coupée passe
+    // sous le bas de la fenêtre.
     &-branche {
       @include place(-227, -84, 1583, 891);
       right: auto;
+      top: calc(#{u(-84)} + 2.5rem);
       z-index: 1;
     }
 
