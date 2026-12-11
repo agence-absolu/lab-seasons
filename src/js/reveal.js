@@ -85,39 +85,30 @@ export function heroTitle(hero, { staged }) {
   return tl.timeScale(0.8);
 }
 
-// Découpage de chaque ligne pendant son entrée (corps 134, interligne 1).
-// Première ligne : au bord haut du bandeau (HERO_BAND : 35,4 % de 870, soit
-// 0,18 em au-dessus de son pied, en haut à 198). Seconde : à son propre pied,
-// elle monte par le bas (sortie du bandeau vers le bas, le haut de ses
-// lettres, qui mord sur la photo, apparaissait d'un coup). Le reste du
-// découpage (-1 em) laisse passer les accents.
-const BAND_CLIPS = ['inset(-1em -1em 0.18em -1em)', 'inset(-1em -1em 0em -1em)'];
-const NO_CLIP = 'inset(-1em -1em -1em -1em)';
+// Découpage de chaque ligne (corps 134, interligne 1), gardé une fois le
+// titre en place. Première ligne : au bord haut du bandeau (HERO_BAND :
+// 35,4 % de 870, soit 0,18 em au-dessus de son pied, en haut à 198) ; son
+// pied reste derrière la photo. Seconde : à son propre pied, elle monte par
+// le bas. Le reste du découpage (-1 em) laisse passer les accents.
+const LINE_CLIPS = ['inset(-1em -1em 0.18em -1em)', 'inset(-1em -1em 0em -1em)'];
 
 /**
  * Mode scène : la première ligne sort de derrière la photo, vers le haut ; la
- * seconde monte depuis son pied. Découpage effacé une fois les lettres
- * arrivées : la première ligne passe devant la photo, comme dans la maquette.
+ * seconde monte depuis son pied.
  */
 function heroTitleFromBand(h1) {
   h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim());
-  const lines = [...h1.querySelectorAll('[data-hero-line]')];
   const tl = gsap.timeline();
-  lines.forEach((line, i) => {
+  h1.querySelectorAll('[data-hero-line]').forEach((line, i) => {
     const { chars } = SplitText.create(line, { aria: 'hidden', type: 'words,chars' });
-    tl.fromTo(line, { clipPath: BAND_CLIPS[i] }, { clipPath: BAND_CLIPS[i], duration: 0 }, 0)
-      .from(chars, {
-        duration: 1.2,
-        ease: 'expo.out',
-        stagger: 0.03,
-        yPercent: 110,
-      }, i * 0.18);
+    // Départ posé tout de suite, hors timeline (cf. charsIn) : la seconde
+    // ligne, décalée, gardait sinon ses lettres en place jusqu'à son tour
+    // (vue au premier chargement, puis replongée).
+    gsap.set(line, { clipPath: LINE_CLIPS[i] });
+    gsap.set(chars, { yPercent: 110 });
+    tl.to(chars, { duration: 1.2, ease: 'expo.out', stagger: 0.03, yPercent: 0 }, i * 0.18);
   });
-  return tl.fromTo(lines, { clipPath: (i) => BAND_CLIPS[i] }, {
-    clipPath: NO_CLIP,
-    duration: 0.5,
-    ease: 'power2.out',
-  }, '-=0.4');
+  return tl;
 }
 
 /**
@@ -151,9 +142,15 @@ export function revealCalendar(section) {
   const windowsIn = gsap.timeline();
   windows.forEach((win, i) => windowsIn.add(windowOpen(win, 'inset').timeScale(1 / 1.2), i * 0.06));
   windowsIn.set(windows, { clearProps: 'clipPath' });
+  // Texte et libellés masqués tout de suite, hors timeline (cf. charsIn) :
+  // décalés dans la timeline, ils restaient sinon visibles jusqu'à leur tour.
+  const text = section.querySelector('.Calendar-text');
+  const labels = section.querySelectorAll('.Month-label');
+  gsap.set(text, { opacity: 0, x: 40 });
+  gsap.set(labels, { opacity: 0, y: 12 });
   gsap.timeline({ scrollTrigger: trigger })
     .add(titleIn(section.querySelector('[data-title]')), 0)
-    .from(section.querySelector('.Calendar-text'), { duration: 1, ease: 'expo.out', opacity: 0, x: 40 }, 0.3)
+    .to(text, { duration: 1, ease: 'expo.out', opacity: 1, x: 0 }, 0.3)
     .add(windowsIn, 0.2)
-    .from(section.querySelectorAll('.Month-label'), { duration: 0.8, opacity: 0, stagger: 0.06, y: 12 }, 0.6);
+    .to(labels, { duration: 0.8, opacity: 1, stagger: 0.06, y: 0 }, 0.6);
 }

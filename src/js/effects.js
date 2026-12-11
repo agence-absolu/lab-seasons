@@ -43,7 +43,15 @@ function charsIn(el, variant, aria = 'auto') {
     mask.style.paddingBottom = '0.3em';
     mask.style.marginBottom = '-0.3em';
   });
+  // Chaque variante part d'un état posé tout de suite, hors timeline : la
+  // timeline de la scène, pilotée au scroll, ramenait sinon les lettres à
+  // leur place finale tant que le titre n'avait pas commencé (titre visible
+  // à l'arrivée de la section, puis masqué d'un coup pour entrer).
   const tl = gsap.timeline();
+  const enter = (from, to) => {
+    gsap.set(chars, from);
+    return tl.fromTo(chars, from, { ...to, immediateRender: false });
+  };
 
   switch (variant) {
     case 'rise':
@@ -51,7 +59,7 @@ function charsIn(el, variant, aria = 'auto') {
       // Masques ouverts une fois les lettres arrivées : ils rognaient l'ombre
       // portée du titre au bord de chaque ligne ; refermés dès qu'elles
       // repartent (retour en arrière dans la page).
-      tl.from(chars, {
+      enter({ yPercent: 150 }, {
         duration: 1,
         ease: 'expo.out',
         onUpdate() {
@@ -59,46 +67,50 @@ function charsIn(el, variant, aria = 'auto') {
           masks.forEach((mask) => { mask.style.overflow = overflow; });
         },
         stagger: 0.025,
-        yPercent: 150,
+        yPercent: 0,
       });
       break;
     case 'fold':
       gsap.set(words, { perspective: 600 });
-      tl.from(chars, {
+      gsap.set(chars, { transformOrigin: '50% 0%' });
+      enter({ opacity: 0, rotationX: -100, yPercent: 30 }, {
         duration: 1,
         ease: 'power3.out',
-        opacity: 0,
-        rotationX: -100,
+        opacity: 1,
+        rotationX: 0,
         stagger: 0.02,
-        transformOrigin: '50% 0%',
-        yPercent: 30,
+        yPercent: 0,
       });
       break;
     case 'bloom':
-      tl.from(chars, {
+      enter({ filter: 'blur(14px)', opacity: 0, scale: 1.6 }, {
         duration: 1,
         ease: 'power2.out',
-        filter: 'blur(14px)',
-        opacity: 0,
-        scale: 1.6,
+        filter: 'blur(0px)',
+        opacity: 1,
+        scale: 1,
         stagger: { each: 0.035, from: 'random' },
         // Le flou retiré une fois les lettres écloses : même à 0, Safari
         // découpe l'ombre portée du titre au bord de chaque lettre.
         onComplete: () => chars.forEach((char) => { char.style.filter = ''; }),
       });
       break;
-    case 'scatter':
-      tl.from(chars, {
+    case 'scatter': {
+      // Tirages faits une fois : le départ posé et la timeline les partagent.
+      const rotation = chars.map(() => gsap.utils.random(-25, 25));
+      const yPercent = chars.map(() => gsap.utils.random(-90, 90));
+      enter({ opacity: 0, rotation: (i) => rotation[i], yPercent: (i) => yPercent[i] }, {
         duration: 1,
         ease: 'power3.out',
-        opacity: 0,
-        rotation: () => gsap.utils.random(-25, 25),
+        opacity: 1,
+        rotation: 0,
         stagger: { each: 0.025, from: 'random' },
-        yPercent: () => gsap.utils.random(-90, 90),
+        yPercent: 0,
       });
       break;
+    }
     default:
-      tl.from(chars, { duration: 1, opacity: 0, stagger: 0.02 });
+      enter({ opacity: 0 }, { duration: 1, opacity: 1, stagger: 0.02 });
   }
 
   return tl;
