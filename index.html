@@ -53,7 +53,14 @@
               <span class="Hero-line Hero-line--2" data-hero-line="2">toute l’année</span>
             </h1>
             <img class="Hero-pin" data-depth="1.5" src="/src/assets/img/pin.webp" width="1983" height="793" alt="" />
-            <img class="Hero-pinFlou" data-depth="2" src="/src/assets/img/pin.webp" width="1983" height="793" alt="" />
+            <!-- Premier plan flou en chronophotographie : la même branche en
+                 plusieurs poses décalées dans le temps, qui se balancent. -->
+            <div class="Hero-pinFlou" data-depth="2" aria-hidden="true">
+              <img class="Hero-pinFlou-pose" src="/src/assets/img/pin-flou.webp" width="1200" height="714" alt="" style="--pose: 0" />
+              <img class="Hero-pinFlou-pose" src="/src/assets/img/pin-flou.webp" width="1200" height="714" alt="" style="--pose: 1" />
+              <img class="Hero-pinFlou-pose" src="/src/assets/img/pin-flou.webp" width="1200" height="714" alt="" style="--pose: 2" />
+              <img class="Hero-pinFlou-pose" src="/src/assets/img/pin-flou.webp" width="1200" height="714" alt="" style="--pose: 3" />
+            </div>
             <a class="LinkCircle LinkCircle--chevron LinkCircle--slide Hero-cta" data-depth="1.1" href="#saison-ile" data-goto="1">
               <span>Découvrir<br />les saisons</span>
               <span class="LinkCircle-icon" aria-hidden="true"></span>

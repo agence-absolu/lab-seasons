@@ -434,14 +434,40 @@
       transform-origin: 96.7% 17.6%;
     }
 
-    // Même branche, floue, au premier plan en bas à gauche.
+    // Premier plan de la maquette 3558-1133 : la branche (image 4, 3286 ×
+    // 1314 à -2364, 721), floutée (bokeh 112 et blur 15 dans la maquette,
+    // ramenés à 40 et 4 pour que les aiguilles restent lisibles ; figés dans
+    // pin-flou.webp). Seule sa pointe entre dans le cadre : l'image en est
+    // le recadrage (x 1200 à 1983, y 0 à 450 de l'original, marge de 40 en
+    // haut et à droite pour le flou), ramené au canevas.
     &-pinFlou {
-      @include place(-120, 630, 1000, 400);
+      @include place(-323.4, 593.8, 1174.5, 699.3);
       display: block;
-      filter: blur(u(12));
       pointer-events: none;
-      rotate: -4deg;
       z-index: 3;
+
+      // Chronophotographie : chaque pose rejoue le balancement avec un temps
+      // de retard et s'efface un peu plus, comme une pose longue.
+      &-pose {
+        animation: pin-balance 7.5s ease-in-out calc(-15s + var(--pose) * 0.8s) infinite alternate;
+        height: 100%;
+        left: 0;
+        opacity: calc(1 - var(--pose) * 0.24);
+        position: absolute;
+        top: 0;
+        transform-origin: -45% 125%;
+        width: 100%;
+        will-change: transform;
+        z-index: calc(4 - var(--pose));
+
+        @media (prefers-reduced-motion: reduce) {
+          animation: none;
+
+          &:not(:first-child) {
+            display: none;
+          }
+        }
+      }
     }
 
     // Dernière ligne du lien sur la ligne de base de « toute l'année » :
@@ -826,5 +852,15 @@
 @keyframes helices-moulin {
   to {
     transform: rotate(-360deg);
+  }
+}
+
+@keyframes pin-balance {
+  from {
+    transform: rotate(-1.2deg) translateY(0.8%);
+  }
+
+  to {
+    transform: rotate(1.2deg) translateY(-0.8%);
   }
 }
