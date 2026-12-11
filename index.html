@@ -97,7 +97,13 @@
               <video src="/src/assets/video/mimosa.mp4" poster="/src/assets/img/mimosa-video.jpg" width="1280" height="720" muted loop playsinline preload="metadata" aria-hidden="true" data-autoplay></video>
             </figure>
             <img class="Mimosa-branche" data-depth="1.35" src="/src/assets/img/mimosa-branche.webp" width="1672" height="941" alt="" />
-            <img class="Mimosa-brancheFloue" data-depth="1.8" src="/src/assets/img/mimosa-branche-floue.webp" width="1600" height="800" alt="" />
+            <!-- Branche floue du premier plan, animée (Kling, détourée) : HEVC
+                 avec transparence pour Safari, VP9 avec transparence ailleurs ;
+                 l'image fixe sert d'affiche. -->
+            <video class="Mimosa-brancheFloue" data-depth="1.8" poster="/src/assets/img/mimosa-branche-floue.webp" width="1600" height="800" muted loop playsinline preload="metadata" aria-hidden="true" data-autoplay>
+              <source src="/src/assets/video/mimosa-branche.mov" type='video/quicktime; codecs="hvc1"' />
+              <source src="/src/assets/video/mimosa-branche.webm" type="video/webm" />
+            </video>
             <h2 class="Mimosa-title" id="titre-mimosa" data-title="bloom">
               <span class="Mimosa-line Mimosa-line--1" data-depth="1">Quand l’hiver</span>
               <span class="Mimosa-line Mimosa-line--2" data-depth="1">se met à</span>
