@@ -7,7 +7,8 @@
 
   @include staged {
     bottom: 0;
-    color: $darkgrey;
+    // Quasi noir : contraste net sur les photos et les fonds colorés.
+    color: $dark;
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -27,11 +28,13 @@
     z-index: 20;
   }
 
+  // Calé sur le début du trait (même retrait que lui).
   &-label {
     font-size: 14px;
     font-weight: 700;
     line-height: 22px;
     min-height: 22px;
+    padding-inline: 0.93%;
   }
 
   &-months {
@@ -66,19 +69,21 @@
     height: 5px;
     position: relative;
 
+    // Trait de fond en retrait comme les segments (cf. SEGMENT_INSET dans
+    // moments.js) : rien ne dépasse avant janvier ni après décembre.
     &::before {
       background: $grey3;
       content: '';
       height: 1px;
-      left: 0;
+      left: 0.93%;
       position: absolute;
-      right: 0;
+      right: 0.93%;
       top: 2px;
     }
   }
 
   &-segment {
-    background: $darkgrey;
+    background: $dark;
     height: 3px;
     left: 0.93%;
     opacity: 0;
