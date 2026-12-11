@@ -34,12 +34,21 @@ function charsIn(el, variant, aria = 'auto') {
     type: variant === 'rise' ? 'lines,words,chars' : 'words,chars',
     mask: variant === 'rise' ? 'lines' : undefined,
   });
-  const { chars, words } = split;
+  const { chars, masks, words } = split;
+  // Le masque d'une ligne a la hauteur de son interligne : quand celui-ci est
+  // plus serré que le corps (printemps : 98 pour 122), il coupait les
+  // jambages (« p »). On le prolonge vers le bas sans décaler la ligne
+  // suivante.
+  masks.forEach((mask) => {
+    mask.style.paddingBottom = '0.3em';
+    mask.style.marginBottom = '-0.3em';
+  });
   const tl = gsap.timeline();
 
   switch (variant) {
     case 'rise':
-      tl.from(chars, { duration: 1, ease: 'expo.out', stagger: 0.025, yPercent: 110 });
+      // 150 % : la lettre part sous le masque prolongé, jambages compris.
+      tl.from(chars, { duration: 1, ease: 'expo.out', stagger: 0.025, yPercent: 150 });
       break;
     case 'fold':
       gsap.set(words, { perspective: 600 });
