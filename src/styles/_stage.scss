@@ -354,34 +354,65 @@
   }
 }
 
+// Photos de « La même île » : repère de la maquette (haut de la vague, gauche
+// de la dune) posé à 3rem du haut de la fenêtre ;
+// échelle telle que les 752 unités de la vague au sel tiennent entre 3rem et
+// 7rem des bords. Valeurs dans le canevas, qui peut déborder de la fenêtre.
+@function ile-size($n) {
+  @return calc((100svh - 10rem) * #{$n} / 752);
+}
+
+// Ensemble centré dans la fenêtre : 1235 unités du bord gauche de la dune au
+// bord droit de la vague.
+@function ile-x($n) {
+  @return calc((#{u(1440)} - #{ile-size(1235)}) / 2 + #{ile-size($n)});
+}
+
+@function ile-y($n) {
+  @return calc(3rem + (#{u(870)} - 100svh) / 2 + #{ile-size($n)});
+}
+
 .Ile {
   // Coordonnées de la maquette (cadre 1672 × 941) ramenées au canevas 1440 :
   // × 0,861, puis + 30 en hauteur, car ce cadre 16:9 ne fait que 810 de haut
   // une fois ramené et le canevas (870) est centré à l'écran.
   @include staged {
+    // Les trois photos gardent les proportions de la maquette (positions et
+    // tailles relatives), réduites ensemble pour tenir entre 3rem sous le
+    // haut de la fenêtre (haut de la vague) et 7rem au-dessus du bas (bas du
+    // sel), et centrées horizontalement.
     &-dune {
-      @include place(30, 261, 665, 334);
+      height: ile-size(334);
+      left: ile-x(0);
+      position: absolute;
+      top: ile-y(234);
+      width: ile-size(665);
     }
 
-    // Le haut de l'arche est calé à 3rem du haut de la fenêtre (et non du
-    // canevas, qui déborde quand l'écran est plus haut que la maquette).
     // En sortant vers la gauche, la vague (plus rapide) passe par-dessus la
     // dune ; le sel reste devant les deux.
     &-vague {
-      @include place(769, 27, 496, 538);
-      top: calc(3rem - (100svh - #{u(870)}) / 2);
+      height: ile-size(538);
+      left: ile-x(739);
+      position: absolute;
+      top: ile-y(0);
+      width: ile-size(496);
       z-index: 1;
     }
 
     &-sel {
-      @include place(449, 524, 348, 255);
+      height: ile-size(255);
+      left: ile-x(419);
+      position: absolute;
+      top: ile-y(497);
+      width: ile-size(348);
       z-index: 2;
     }
 
     &-title {
-      font-size: u(87);
+      font-size: u(67);
       letter-spacing: -0.03em;
-      line-height: u(88.7);
+      line-height: u(67);
       position: static;
     }
 
@@ -390,37 +421,53 @@
       white-space: nowrap;
       z-index: 2;
 
+      // Le titre suit la dune : le dernier « e » de « même » (encre à
+      // 482,4 du début de ligne, 32 de large) mord de 4,3 sur son bord droit,
+      // comme dans la maquette ; le bas du circonflexe (0,272 em sous le haut de la
+      // ligne, interligne d'1 em) repose sur son bord haut. « même » reste
+      // sous la virgule de la ligne du dessus (105 plus à droite).
       &--1 {
-        left: u(197);
-        top: u(157);
+        left: calc(#{ile-x(665)} - #{u(381.65)});
+        top: calc(#{ile-y(234)} - #{u(85.25)});
       }
 
       &--2 {
-        left: u(63);
-        top: u(237);
+        left: calc(#{ile-x(665)} - #{u(486.65)});
+        top: calc(#{ile-y(234)} - #{u(18.25)});
       }
 
       &--3 {
         font-size: u(139);
-        left: u(770);
+        left: ile-x(740);
         line-height: u(88.7);
-        top: u(635);
+        top: ile-y(608);
       }
     }
 
     // Brin flou (flou bokeh du shader Figma, précalculé) puis brin net, au
     // premier plan devant les photos.
+    // Même échelle que les photos (cf. ile-size()), mais calées dans le coin
+    // bas gauche de la fenêtre, avec les débords de la maquette : le brin net
+    // dépasse de 213 à gauche et de 48 en bas, le flou de 487 et de 295.
     &-lavandeFloue {
-      @include place(-487, 635, 1000, 500);
+      bottom: calc((#{u(870)} - 100svh) / 2 - #{ile-size(295)});
       display: block;
+      height: ile-size(500);
+      left: calc((#{u(1440)} - 100vw) / 2 - #{ile-size(487)});
       pointer-events: none;
+      position: absolute;
+      width: ile-size(1000);
       z-index: 3;
     }
 
     &-lavande {
-      @include place(-213, 389, 908, 499);
+      bottom: calc((#{u(870)} - 100svh) / 2 - #{ile-size(48)});
       display: block;
+      height: ile-size(499);
+      left: calc((#{u(1440)} - 100vw) / 2 - #{ile-size(213)});
       pointer-events: none;
+      position: absolute;
+      width: ile-size(908);
       z-index: 3;
     }
   }
