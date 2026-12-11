@@ -48,7 +48,19 @@ function charsIn(el, variant, aria = 'auto') {
   switch (variant) {
     case 'rise':
       // 150 % : la lettre part sous le masque prolongé, jambages compris.
-      tl.from(chars, { duration: 1, ease: 'expo.out', stagger: 0.025, yPercent: 150 });
+      // Masques ouverts une fois les lettres arrivées : ils rognaient l'ombre
+      // portée du titre au bord de chaque ligne ; refermés dès qu'elles
+      // repartent (retour en arrière dans la page).
+      tl.from(chars, {
+        duration: 1,
+        ease: 'expo.out',
+        onUpdate() {
+          const overflow = this.progress() === 1 ? 'visible' : '';
+          masks.forEach((mask) => { mask.style.overflow = overflow; });
+        },
+        stagger: 0.025,
+        yPercent: 150,
+      });
       break;
     case 'fold':
       gsap.set(words, { perspective: 600 });
@@ -70,6 +82,9 @@ function charsIn(el, variant, aria = 'auto') {
         opacity: 0,
         scale: 1.6,
         stagger: { each: 0.035, from: 'random' },
+        // Le flou retiré une fois les lettres écloses : même à 0, Safari
+        // découpe l'ombre portée du titre au bord de chaque lettre.
+        onComplete: () => chars.forEach((char) => { char.style.filter = ''; }),
       });
       break;
     case 'scatter':
