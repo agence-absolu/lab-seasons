@@ -622,7 +622,8 @@
       z-index: 1;
     }
 
-    // Flou bokeh du shader Figma, précalculé.
+    // Flou bokeh du shader Figma, précalculé ; ramené de 276 et 8 (maquette)
+    // à 90 et 3 pour qu'on reconnaisse le mimosa.
     &-brancheFloue {
       @include place(-148, 547, 1528, 764);
       display: block;
