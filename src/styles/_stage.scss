@@ -207,8 +207,63 @@
 }
 
 .Printemps {
+  // Moulin de la photo (moyeu à 562 × 121 sur 1024 × 577, pales de 30) :
+  // ses hélices, effacées de l'image, tournent par-dessus. Boîte de 72 px
+  // de photo autour du moyeu, pour que le masque ne rogne pas les pales.
+  &-moulin {
+    aspect-ratio: 1;
+    color: #4a4442;
+    filter: blur(0.4px);
+    // Les ailes passent derrière le fût de la tour (sous l'avant-toit), comme
+    // sur la photo où la pale basse disparaît derrière lui. Repère du masque :
+    // les pixels de la photo, 532 × 91 en 0 × 0.
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -6 72 72'%3E%3Cpath fill-rule='evenodd' d='M-6-6H66V66H-6ZM27 34H55.5L56.5 66H26.5Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+    opacity: 0.85;
+    left: calc(100% * 526 / 1024);
+    position: absolute;
+    top: calc(100% * 85 / 577);
+    width: calc(100% * 72 / 1024);
+
+    // Plan des ailes vu de trois quarts : la pale « droite » du dessin
+    // pointe en haut à gauche, la pale « basse » en haut à droite.
+    &-plan {
+      display: block;
+      inset: calc(100% / 12);
+      position: absolute;
+      transform: matrix(-0.5, -0.867, 0.667, -0.767, 0, 0);
+    }
+
+    &-axe {
+      aspect-ratio: 1;
+      background: currentColor;
+      border-radius: 50%;
+      left: 46%;
+      position: absolute;
+      top: 46%;
+      width: 8%;
+    }
+  }
+
+  // Sens antihoraire, comme les moulins d'ici, un tour en dix secondes.
+  &-helices {
+    animation: helices-moulin 10s linear infinite;
+    display: block;
+    height: 100%;
+    overflow: visible;
+    width: 100%;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  &-plan {
+    position: relative;
+  }
+
   &-visuel {
     aspect-ratio: 1672 / 941;
+    display: block;
     object-fit: cover;
     width: 100%;
   }
@@ -611,10 +666,19 @@
   @include staged {
     // Visuel plein cadre (maquette 16:9, cover sur le canevas) : la limite
     // entre le champ et la terre tombe vers 433, où le titre est à cheval.
-    &-visuel {
+    &-plan {
       @include place(0, 0, 1440, 870);
+    }
+
+    &-visuel {
       aspect-ratio: auto;
-      object-fit: cover;
+      height: 100%;
+    }
+
+    // Moyeu et pales ramenés au cadrage cover (× 1,5078, − 52 en x) :
+    // moyeu à 795,4 × 182,4, pales de 45,2, boîte de 108,6.
+    &-moulin {
+      @include place(741.1, 128.1, 108.6, 108.6);
     }
 
     // Maquette ramenée au canevas (× 0,861, + 30) : encre de « L » à 106,
@@ -756,5 +820,11 @@
         width: u(430);
       }
     }
+  }
+}
+
+@keyframes helices-moulin {
+  to {
+    transform: rotate(-360deg);
   }
 }

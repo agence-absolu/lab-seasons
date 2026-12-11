@@ -110,7 +110,27 @@
         <!-- 04 · Le printemps se savoure -->
         <section class="Scene Scene--printemps" data-scene data-moment="primeurs" aria-labelledby="titre-printemps">
           <div class="Scene-canvas">
-            <img class="Printemps-visuel" data-depth="1" src="/src/assets/img/printemps-visuel.jpg" width="1024" height="577" alt="Mains déterrant des pommes de terre nouvelles au bord d’un champ, moulin à l’horizon" />
+            <div class="Printemps-plan" data-depth="1">
+              <img class="Printemps-visuel" src="/src/assets/img/printemps-visuel.jpg" width="1024" height="577" alt="Mains déterrant des pommes de terre nouvelles au bord d’un champ, moulin à l’horizon" />
+              <!-- Hélices du moulin, effacées de la photo et redessinées pour
+                   tourner : la matrice couche leur plan de rotation tel que
+                   la photo le montre (vu de trois quarts). -->
+              <span class="Printemps-moulin" aria-hidden="true">
+                <span class="Printemps-moulin-plan">
+                  <svg class="Printemps-helices" viewBox="-1 -1 2 2" fill="none" stroke="currentColor">
+                    <g id="pale-moulin" stroke-linecap="round">
+                      <path d="M0.06 0H1" stroke-width="0.034" />
+                      <path d="M0.22 0.015H0.97V0.17H0.22Z" fill="currentColor" fill-opacity="0.1" stroke-width="0.018" />
+                      <path d="M0.41 0.015V0.17M0.6 0.015V0.17M0.79 0.015V0.17" stroke-width="0.012" />
+                    </g>
+                    <use href="#pale-moulin" transform="rotate(90)" />
+                    <use href="#pale-moulin" transform="rotate(180)" />
+                    <use href="#pale-moulin" transform="rotate(270)" />
+                  </svg>
+                  <span class="Printemps-moulin-axe"></span>
+                </span>
+              </span>
+            </div>
             <h2 class="Title Printemps-title" id="titre-printemps" data-depth="1" data-title="rise">Le printemps<br />se savoure</h2>
             <p class="Kicker Kicker--rule Printemps-text" data-depth="1.1">Les pommes de terre nouvelles<br />de Noirmoutier, un goût<br />de printemps unique.</p>
             <a class="LinkCircle LinkCircle--chevron LinkCircle--slide Printemps-cta" data-depth="1.15">
