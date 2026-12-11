@@ -36,6 +36,8 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
       // Logo et menu : encre propre au chapitre si précisée (printemps : texte
       // crème sur la terre, mais logo noir sur le ciel).
       header: (style.getPropertyValue('--scene-header') || style.getPropertyValue('--scene-ink')).trim(),
+      // Frise des mois : de même (été : blanche sur les oyats et le sable).
+      timeline: (style.getPropertyValue('--scene-timeline') || style.getPropertyValue('--scene-ink')).trim(),
     };
   });
   const layers = (scene) => scene.querySelectorAll('[data-depth]');
@@ -50,7 +52,7 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
   // elle prend, comme l'en-tête, l'encre du chapitre affiché.
   const nav = stage.querySelector('[data-timeline]');
   gsap.set(header, { color: colors[0].header });
-  gsap.set(nav, { color: colors[0].ink });
+  gsap.set(nav, { color: colors[0].timeline });
   gsap.set(nav, { autoAlpha: 0, yPercent: 100 });
   gsap.set(scenes.slice(1), { autoAlpha: 0 });
   // La deuxième section n'est masquée que par visibility (opacité laissée à
@@ -154,8 +156,8 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
         duration: MOVE * 0.6,
         immediateRender: false,
       }, at + MOVE * 0.2)
-      .fromTo(nav, { color: colors[from].ink }, {
-        color: colors[to].ink,
+      .fromTo(nav, { color: colors[from].timeline }, {
+        color: colors[to].timeline,
         duration: MOVE * 0.6,
         immediateRender: false,
       }, at + MOVE * 0.2);
