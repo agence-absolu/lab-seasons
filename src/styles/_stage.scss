@@ -606,8 +606,16 @@
       white-space: nowrap;
     }
 
+    // À droite, en miroir du texte (même marge que lui à gauche) ; « des
+    // producteurs » sur la ligne de base de « de printemps unique » : filet
+    // et marge (18) + deux lignes de 20,8 + 15,2 = 654,8 ; dans le lien, la
+    // seconde ligne a sa base à 33,6 de son haut. Puis 0,5rem plus bas,
+    // en correction optique.
     &-cta {
-      @include place(102.5, 704);
+      @include place(0, 621.2);
+      left: auto;
+      top: calc(#{u(621.2)} + 0.5rem);
+      right: u(102.5);
     }
   }
 }
