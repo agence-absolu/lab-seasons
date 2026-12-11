@@ -207,14 +207,10 @@
 }
 
 .Printemps {
-  &-champ {
-    aspect-ratio: 824 / 197;
-  }
-
-  &-recolte {
-    aspect-ratio: 400 / 568;
-    justify-self: end;
-    width: 72%;
+  &-visuel {
+    aspect-ratio: 1672 / 941;
+    object-fit: cover;
+    width: 100%;
   }
 
   &-cta {
@@ -587,27 +583,31 @@
 
 .Printemps {
   @include staged {
-    &-champ {
-      @include place(0, 120, 860, 206);
+    // Visuel plein cadre (maquette 16:9, cover sur le canevas) : la limite
+    // entre le champ et la terre tombe vers 433, où le titre est à cheval.
+    &-visuel {
+      @include place(0, 0, 1440, 870);
+      aspect-ratio: auto;
+      object-fit: cover;
     }
 
-    &-recolte {
-      @include place(930, 110, 400, 568);
-    }
-
+    // Maquette ramenée au canevas (× 0,861, + 30) : encre de « L » à 106,
+    // lignes de base à 426 et 524 (corps 122, interligne 98).
     &-title {
-      @include place(96, 286);
-      font-size: u(116);
-      line-height: 0.95;
+      @include place(100.7, 337.2);
+      font-size: u(122);
+      line-height: u(98);
       white-space: nowrap;
     }
 
+    // Filet à 580, texte sur les trois lignes de la maquette, lien en dessous.
     &-text {
-      @include place(100, 535, 330);
+      @include place(102.5, 580);
+      white-space: nowrap;
     }
 
     &-cta {
-      @include place(100, 650);
+      @include place(102.5, 704);
     }
   }
 }
