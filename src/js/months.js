@@ -25,18 +25,13 @@ export function createMonths(section) {
     }
   }
 
-  // À la souris, la carte s'ouvre au survol, après un court temps de pose :
-  // traverser la frise ne fait pas battre toutes les cartes au passage.
-  let hover = 0;
+  // À la souris, la carte s'ouvre dès le survol.
   items.forEach((item, i) => {
     const button = item.querySelector('button');
     button.addEventListener('click', () => set(i));
     button.addEventListener('pointerenter', (event) => {
-      if (event.pointerType !== 'mouse' || i === active) return;
-      clearTimeout(hover);
-      hover = setTimeout(() => set(i, { scroll: false }), 100);
+      if (event.pointerType === 'mouse' && i !== active) set(i, { scroll: false });
     });
-    button.addEventListener('pointerleave', () => clearTimeout(hover));
   });
   section.querySelector('[data-months-prev]').addEventListener('click', () => set(active - 1));
   section.querySelector('[data-months-next]').addEventListener('click', () => set(active + 1));
