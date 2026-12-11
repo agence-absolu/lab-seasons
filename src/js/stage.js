@@ -67,8 +67,8 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
   const cues = [];
   const videos = [...stage.querySelectorAll('video[data-autoplay]')];
 
-  // 1. Sortie de l'ouverture : le bandeau, l'élément flou et la branche
-  //    partent vers la gauche, chacun à sa vitesse (data-depth,
+  // 1. Sortie de l'ouverture : le bandeau, l'élément flou, la branche et le
+  //    lien partent vers la gauche, chacun à sa vitesse (data-depth,
   //    le premier plan plus vite), le titre s'en va par le haut et par le bas.
   const hero = scenes[0];
   const closeAt = HOLD / 2;
@@ -96,8 +96,13 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
     .fromTo(hero.querySelector('[data-hero-line="2"]'), { yPercent: 0 }, {
       duration: CLOSE, ease: 'power2.in', immediateRender: false, yPercent: 260,
     }, closeAt)
-    .fromTo(hero.querySelector('.Hero-cta'), { autoAlpha: 1 }, {
-      autoAlpha: 0, duration: CLOSE * 0.5, immediateRender: false,
+    // Le lien reste visible : il part vers la gauche avec le visuel, à sa
+    // propre vitesse, plutôt que de s'effacer.
+    .fromTo(hero.querySelector('.Hero-cta'), { x: 0 }, {
+      duration: CLOSE,
+      ease: 'power2.in',
+      immediateRender: false,
+      x: (i, el) => -vw() * depth(el),
     }, closeAt);
 
   // 2. Passages d'un chapitre au suivant.
