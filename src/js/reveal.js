@@ -1,5 +1,5 @@
 import { gsap } from 'gsap';
-import { highlight, titleIn, windowOpen } from './effects.js';
+import { highlight, sailBoat, titleIn, windowOpen } from './effects.js';
 import { HERO_BAND } from './stage.js';
 
 const FULL = 'inset(0% 0% 0% 0%)';
@@ -17,6 +17,8 @@ const HERO_SHIFT = 25.3;
 export function heroIntro(hero, { staged }) {
   const photo = hero.querySelector('[data-hero-photo]');
   const img = photo.querySelector('img');
+  const plan = photo.querySelector('[data-hero-plan]');
+  const boat = photo.querySelector('.Hero-bateau');
   const tl = gsap.timeline({ paused: true });
 
   // Le masque (sur le cadre, fixe) se resserre pendant que la caméra recule :
@@ -28,7 +30,7 @@ export function heroIntro(hero, { staged }) {
     { clipPath: staged ? HERO_BAND : FULL, duration: 1.8, ease: 'power3.inOut' },
     0,
   )
-    .fromTo(img, { scale: 1.3, yPercent: 0 }, {
+    .fromTo(plan, { scale: 1.3, yPercent: 0 }, {
       duration: 1.8,
       ease: 'power3.inOut',
       scale: 1,
@@ -53,6 +55,10 @@ export function heroIntro(hero, { staged }) {
       xPercent: 0,
       yPercent: 0,
     }, 0);
+
+  // Le voilier prend le vent une fois le bandeau en place (cf. sailBoat ;
+  // la scène le relance quand on revient sur l'ouverture).
+  tl.add(sailBoat(boat, staged), 1.6);
 
   // Le lien « Découvrir les saisons » entre avec le titre (cf. heroTitle).
   gsap.set(hero.querySelector('.Hero-cta'), { autoAlpha: 0 });

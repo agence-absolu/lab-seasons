@@ -134,3 +134,32 @@ export function highlight(el) {
     .timeline()
     .fromTo(words, { opacity: 0.15 }, { duration: 1, ease: 'none', opacity: 1, stagger: 0.08 });
 }
+
+/**
+ * Le voilier de l'ouverture, tourné vers le large, glisse vers la droite
+ * jusqu'à sortir du bandeau en tanguant à peine. Transformations seulement
+ * (pas de « left ») : le mouvement reste fluide, au sous-pixel près.
+ * Distances en largeurs de bateau : il part 2 largeurs en deçà de sa place
+ * dans la photo et file au-delà du bord droit du bandeau (plein écran :
+ * 87,5 % → 96,25 % du plan ; empilé : 78,6 % → 100 %), à vitesse constante.
+ */
+export const BOAT_START = -200;
+
+export function sailBoat(boat, staged) {
+  const end = staged ? 280 : 700;
+  const tl = gsap.timeline();
+  tl.fromTo(boat, { xPercent: BOAT_START }, {
+    duration: (end - BOAT_START) / 20,
+    ease: 'none',
+    xPercent: end,
+  }, 0)
+    .fromTo(boat, { rotation: -0.8 }, {
+      duration: 2.4,
+      ease: 'sine.inOut',
+      repeat: 9,
+      rotation: 0.8,
+      transformOrigin: '50% 100%',
+      yoyo: true,
+    }, 0);
+  return tl;
+}

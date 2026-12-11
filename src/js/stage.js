@@ -1,6 +1,6 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { highlight, titleIn, windowOpen } from './effects.js';
+import { BOAT_START, highlight, sailBoat, titleIn, windowOpen } from './effects.js';
 import { coversMonth } from './moments.js';
 import { createTimeline } from './timeline.js';
 
@@ -233,8 +233,24 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
       ? { duration: 1.4, ease: 'power3.out', overwrite: true, stagger: 0.15, yPercent: 0 }
       : { duration: 0.8, ease: 'power2.in', overwrite: true, yPercent: 100 });
   };
+  // Voilier : remis au départ une fois l'ouverture sortie (le visuel a fini
+  // sa course), relancé dès qu'on y revient.
+  const boat = hero.querySelector('.Hero-bateau');
+  const heroOutAt = closeAt + CLOSE;
+  let heroOut = false;
+  let sailing = null;
+
   tl.eventCallback('onUpdate', () => {
     const scroll = trigger.scroll();
+    const out = tl.time() >= heroOutAt && scroll >= scrollAt(heroOutAt);
+    if (out !== heroOut) {
+      heroOut = out;
+      gsap.killTweensOf(boat);
+      sailing?.kill();
+      sailing = null;
+      if (out) gsap.set(boat, { rotation: 0, xPercent: BOAT_START });
+      else sailing = sailBoat(boat, true);
+    }
     const leave = scrollAt(flowersLeaveAt);
     const want = trigger.direction > 0
       ? tl.time() >= flowersAt && scroll >= scrollAt(flowersAt) && scroll < leave
@@ -286,6 +302,7 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
   stage.addEventListener('click', onGoto);
 
   return () => {
+    sailing?.kill();
     gsap.killTweensOf(flowers);
     cues.forEach((cue) => cue.tween.progress(0).kill());
     videos.forEach((video) => video.pause());

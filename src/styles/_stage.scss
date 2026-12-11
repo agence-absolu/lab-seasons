@@ -65,6 +65,27 @@
     }
   }
 
+  // Photo et voilier dans un même plan : le dézoom de l'intro les emporte
+  // ensemble.
+  &-plan {
+    height: 100%;
+    position: relative;
+    width: 100%;
+  }
+
+  // Voilier détouré de la photo (retourné), à sa place d'origine : boîte de
+  // 72 × 82 à (1527, 263) dans l'image 1942 × 809, ramenée au cadrage du
+  // bandeau (cover, calé sur la largeur, 17 % en hauteur).
+  &-bateau {
+    background: url('../assets/img/bateau.webp') center / 100% 100% no-repeat;
+    height: 18.13%;
+    left: 78.63%;
+    position: absolute;
+    top: 44.74%;
+    width: 3.708%;
+    will-change: transform;
+  }
+
   &-pin {
     pointer-events: none;
     position: absolute;
@@ -291,6 +312,15 @@
       img {
         object-position: 59% 50%;
       }
+    }
+
+    // Même boîte, ramenée au cadrage plein écran (cover calé sur la hauteur,
+    // × 1,0754, décalé de -382,6 par l'object-position à 59 %).
+    &-bateau {
+      height: 10.14%;
+      left: 87.47%;
+      top: 32.51%;
+      width: 5.377%;
     }
 
     &-title {
