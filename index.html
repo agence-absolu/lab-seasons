@@ -123,18 +123,27 @@
         <!-- 05 · L'été n'a pas dit son dernier mot -->
         <section class="Scene Scene--ete" data-scene data-moment="septembre" aria-labelledby="titre-ete">
           <div class="Scene-canvas">
-            <figure class="Window Ete-mer" data-depth="0.8" data-window="inset-x">
-              <img src="/src/assets/img/ete-mer.jpg" width="633" height="227" alt="Voilier au large d’une plage de sable" />
+            <div class="Ete-plan" data-depth="1">
+              <img src="/src/assets/img/ete-visuel.jpg" width="2560" height="1443" alt="Plage de sable bordée d’oyats et de cabanes blanches, voilier au large" />
+              <span class="Ete-bateau" aria-hidden="true"></span>
+            </div>
+            <!-- L'arche d'eau passe derrière les cabanes et les oyats (Ete-avant,
+                 détourés du visuel) : le voilier disparaît derrière elle. -->
+            <figure class="Window Window--arch Ete-arche" data-depth="1" data-window="inset">
+              <video src="/src/assets/video/ete-eau.mp4" poster="/src/assets/img/ete-eau.jpg" width="720" height="1274" muted loop playsinline preload="metadata" aria-hidden="true" data-autoplay></video>
             </figure>
-            <figure class="Window Window--arch Ete-cabanes" data-depth="1.2" data-window="inset">
-              <img src="/src/assets/img/ete-cabanes.jpg" width="344" height="616" alt="Cabanes de plage blanches dans les oyats" />
-            </figure>
+            <img class="Ete-avant" data-depth="1" src="/src/assets/img/ete-avant.webp" width="1272" height="861" alt="" />
             <p class="Kicker Kicker--rule Ete-kicker" data-depth="1">Septembre</p>
-            <h2 class="Title Ete-title" id="titre-ete" data-depth="1" data-title="scatter">L’été n’a pas dit<br />son dernier mot</h2>
+            <h2 class="Title Ete-title" id="titre-ete" data-title="scatter">
+              <span class="Ete-line Ete-line--1" data-depth="1">L’été n’a pas dit</span>
+              <span class="Ete-line Ete-line--2" data-depth="1">son dernier mot</span>
+            </h2>
             <a class="LinkCircle LinkCircle--chevron LinkCircle--slide Ete-cta" data-depth="1.15">
               <span>S’évader<br />en septembre</span>
               <span class="LinkCircle-icon" aria-hidden="true"></span>
             </a>
+            <img class="Ete-oyats Ete-oyats--gauche" data-depth="1.5" src="/src/assets/img/oyats-gauche.webp" width="768" height="1024" alt="" />
+            <img class="Ete-oyats Ete-oyats--droite" data-depth="1.4" src="/src/assets/img/oyats-droite.webp" width="768" height="1024" alt="" />
           </div>
         </section>
 

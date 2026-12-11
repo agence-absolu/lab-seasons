@@ -219,22 +219,48 @@
 }
 
 .Ete {
-  &-mer {
-    aspect-ratio: 633 / 227;
-    order: 1;
-  }
-
-  &-cabanes {
+  &-arche {
     aspect-ratio: 300 / 537;
     justify-self: end;
     margin-top: -120px;
     order: 2;
     width: 55%;
+
+    video {
+      height: 100%;
+      object-fit: cover;
+      width: 100%;
+    }
+  }
+
+  // Décor du mode scène : voilier, premier plan détouré, oyats flous.
+  &-avant,
+  &-bateau,
+  &-oyats {
+    display: none;
   }
 
   &-cta {
     justify-self: start;
     order: 3;
+  }
+
+  &-line {
+    display: block;
+
+    &--2 {
+      padding-left: 0.5em;
+    }
+  }
+
+  &-plan {
+    order: 1;
+
+    img {
+      aspect-ratio: 1024 / 577;
+      object-fit: cover;
+      width: 100%;
+    }
   }
 }
 
@@ -622,27 +648,113 @@
 
 .Ete {
   @include staged {
-    &-mer {
-      @include place(0, 470, 820, 293);
+    // Visuel plein cadre (cover : × 1,5078, décalé de 52 en x). Le voilier,
+    // le premier plan et l'arche suivent ce cadrage ; les textes suivent la
+    // maquette ramenée au canevas (× 0,861, + 30).
+    &-plan {
+      @include place(0, 0, 1440, 870);
+
+      img {
+        height: 100%;
+        object-fit: cover;
+        width: 100%;
+      }
     }
 
-    &-cabanes {
-      @include place(860, 100, 300, 537);
+    // Voilier détouré du visuel (39 × 53 à (354, 328) dans l'image 1024 × 577),
+    // retourné : il file vers l'arche et disparaît derrière elle.
+    &-bateau {
+      @include place(481.8, 494.6, 58.8, 79.9);
+      background: url('../assets/img/bateau-ete.webp') center / 100% 100% no-repeat;
+      display: block;
+      will-change: transform;
     }
 
+    // Arche d'eau : maquette 1038 → 1324, haut à 42, mais jamais à moins de
+    // 3rem du haut de la fenêtre. Son pied reste à 690, sous les oyats et les
+    // cabanes du premier plan, qui le masquent.
+    &-arche {
+      --arche-top: max(#{u(66.2)}, calc((#{u(870)} - 100svh) / 2 + 3rem));
+      @include place(894, 0, 246.3);
+      aspect-ratio: auto;
+      height: calc(#{u(690)} - var(--arche-top));
+      top: var(--arche-top);
+      z-index: 1;
+    }
+
+    // Cabanes, oyats et sable détourés du visuel (424 × 287 à (600, 290)).
+    &-avant {
+      @include place(852.7, 437.3, 639.3, 432.7);
+      display: block;
+      max-width: none;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    // Filet à gauche du mot, comme sur la maquette (filet 452 → 487, texte à
+    // 541, centrés sur 200,5).
     &-kicker {
-      @include place(380, 150);
+      @include place(389.3, 192.1);
+      align-items: center;
+      display: flex;
+      z-index: 3;
+
+      &::before {
+        margin: 0 u(46.5) 0 0;
+        width: u(30.1);
+      }
     }
 
     &-title {
-      @include place(300, 215);
-      font-size: u(96);
+      font-size: u(94);
+      position: static;
+    }
+
+    // Corps calé sur la largeur des lignes de la maquette ; lignes de base
+    // à 346,1 et 432,2 (0,83 em sous le haut de la ligne), encre de « L » à
+    // 314,3 et de « s » à 362,6.
+    &-line {
       line-height: 1;
+      position: absolute;
       white-space: nowrap;
+      z-index: 3;
+
+      &--1 {
+        left: u(310.3);
+        top: u(268.1);
+      }
+
+      &--2 {
+        left: u(358.6);
+        padding: 0;
+        top: u(354.2);
+      }
     }
 
     &-cta {
-      @include place(1200, 600);
+      @include place(362.6, 470);
+      z-index: 3;
+    }
+
+    // Oyats flous du premier plan, calés sur les coins bas de la fenêtre.
+    &-oyats {
+      display: block;
+      height: auto;
+      pointer-events: none;
+      position: absolute;
+      z-index: 4;
+
+      &--gauche {
+        bottom: calc((#{u(870)} - 100svh) / 2 - #{u(90)});
+        left: calc((#{u(1440)} - 100vw) / 2 - #{u(150)});
+        width: u(560);
+      }
+
+      &--droite {
+        bottom: calc((#{u(870)} - 100svh) / 2 - #{u(140)});
+        right: calc((#{u(1440)} - 100vw) / 2 - #{u(130)});
+        width: u(430);
+      }
     }
   }
 }

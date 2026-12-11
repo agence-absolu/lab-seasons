@@ -146,20 +146,23 @@ export function highlight(el) {
 export const BOAT_START = -200;
 
 export function sailBoat(boat, staged) {
-  const end = staged ? 280 : 700;
-  const tl = gsap.timeline();
-  tl.fromTo(boat, { xPercent: BOAT_START }, {
-    duration: (end - BOAT_START) / 20,
-    ease: 'none',
-    xPercent: end,
-  }, 0)
+  return sail(boat, { from: BOAT_START, to: staged ? 280 : 700 });
+}
+
+/**
+ * Traversée d'un voilier, en largeurs de bateau (xPercent) : vitesse
+ * constante (largeurs par seconde × 100) et tangage léger tout du long.
+ */
+export function sail(boat, { from = 0, to, speed = 20 }) {
+  const duration = (to - from) / speed;
+  return gsap.timeline()
+    .fromTo(boat, { xPercent: from }, { duration, ease: 'none', xPercent: to }, 0)
     .fromTo(boat, { rotation: -0.8 }, {
       duration: 2.4,
       ease: 'sine.inOut',
-      repeat: 9,
+      repeat: Math.ceil(duration / 2.4),
       rotation: 0.8,
       transformOrigin: '50% 100%',
       yoyo: true,
     }, 0);
-  return tl;
 }

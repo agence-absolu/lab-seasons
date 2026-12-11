@@ -1,6 +1,6 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { BOAT_START, highlight, sailBoat, titleIn, windowOpen } from './effects.js';
+import { BOAT_START, highlight, sail, sailBoat, titleIn, windowOpen } from './effects.js';
 import { coversMonth } from './moments.js';
 import { createTimeline } from './timeline.js';
 
@@ -10,6 +10,7 @@ const HOLD = 0.8; // temps de lecture d'un chapitre
 const CLOSE = 0.8; // sortie de l'ouverture
 const HERO_OVERLAP = 0.35; // part de la sortie jouée avant l'entrée de la section 2
 const SCROLL_PER_UNIT = 0.85; // hauteur d'écran parcourue par unité
+const SUMMER_BOAT = { from: 360, speed: 24, to: 1140 }; // en largeurs de bateau (%)
 
 const depth = (el) => Number(el.dataset.depth) || 1;
 const vw = () => window.innerWidth;
@@ -70,6 +71,9 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
   // rembobinées en repassant en deçà.
   const cues = [];
   const videos = [...stage.querySelectorAll('video[data-autoplay]')];
+  // Voiliers d'un chapitre (été) : partent à l'arrivée de la section, revenus
+  // à leur place quand on la quitte en remontant.
+  const sailors = [];
 
   // 1. Sortie de l'ouverture : le bandeau, l'élément flou, la branche et le
   //    lien partent vers la gauche, chacun à sa vitesse (data-depth,
@@ -209,6 +213,16 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
       cues.push({ time: at + MOVE * 0.75, tween: words, on: false });
     });
 
+    // Le voilier de l'été file vers l'arche et passe derrière elle, puis
+    // derrière les cabanes (jusqu'à 1150 sur le canevas, 11,4 largeurs de sa
+    // place dans le visuel). Même allure que celui de l'ouverture (≈ 14,3 u/s,
+    // soit 24 % de sa largeur par seconde) ; il part 3,6 largeurs plus à
+    // droite pour atteindre l'arche en une dizaine de secondes.
+    scene.querySelectorAll('.Ete-bateau').forEach((boat) => {
+      gsap.set(boat, { xPercent: SUMMER_BOAT.from });
+      sailors.push({ boat, on: false, run: null, time: at + MOVE * 0.75 });
+    });
+
     // Temps de lecture.
     const hold = at + MOVE;
     tl.to({}, { duration: HOLD }, hold);
@@ -273,6 +287,15 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
       else if (!shown && !video.paused) video.pause();
     });
 
+    sailors.forEach((sailor) => {
+      const on = scroll >= scrollAt(sailor.time) && (sailor.on || tl.time() >= sailor.time);
+      if (on === sailor.on) return;
+      sailor.on = on;
+      sailor.run?.kill();
+      sailor.run = on ? sail(sailor.boat, SUMMER_BOAT) : null;
+      if (!on) gsap.set(sailor.boat, { rotation: 0, xPercent: SUMMER_BOAT.from });
+    });
+
     cues.forEach((cue) => {
       const on = scroll >= scrollAt(cue.time) && (cue.on || tl.time() >= cue.time);
       if (on === cue.on) return;
@@ -312,6 +335,7 @@ export function createStage(stage, { lenis, onCalendarMonth }) {
 
   return () => {
     sailing?.kill();
+    sailors.forEach((sailor) => sailor.run?.kill());
     gsap.killTweensOf(flowers);
     cues.forEach((cue) => cue.tween.progress(0).kill());
     videos.forEach((video) => video.pause());
