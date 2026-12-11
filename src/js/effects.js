@@ -62,8 +62,10 @@ function charsIn(el, variant, aria = 'auto') {
       enter({ yPercent: 150 }, {
         duration: 1,
         ease: 'expo.out',
+        // (SplitText pose overflow: clip en ligne : le vider supprimait le
+        // muret derrière lequel les lettres montent.)
         onUpdate() {
-          const overflow = this.progress() === 1 ? 'visible' : '';
+          const overflow = this.progress() === 1 ? 'visible' : 'clip';
           masks.forEach((mask) => { mask.style.overflow = overflow; });
         },
         stagger: 0.025,
